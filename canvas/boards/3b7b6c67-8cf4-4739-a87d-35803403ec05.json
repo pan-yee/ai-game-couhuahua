@@ -1,0 +1,281 @@
+{
+  "version": 1,
+  "id": "3b7b6c67-8cf4-4739-a87d-35803403ec05",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "nodes": [
+    {
+      "id": "grp-design",
+      "type": "group",
+      "title": "核心设计与规则文档",
+      "data": {
+        "name": "核心设计与规则文档"
+      }
+    },
+    {
+      "id": "doc-gdd",
+      "type": "document",
+      "parentId": "grp-design",
+      "title": "梁山花牌局 GDD",
+      "description": "48张陕西传统花花牌规则、视觉方向、音频触发与9平台发布总纲。",
+      "data": {
+        "documentId": "gdd-liangshan-huahuapai"
+      }
+    },
+    {
+      "id": "grp-art",
+      "type": "group",
+      "title": "古风美术与水浒木刻牌面",
+      "data": {
+        "name": "古风美术与水浒木刻牌面"
+      }
+    },
+    {
+      "id": "node-lobby-bg",
+      "type": "asset",
+      "parentId": "grp-art",
+      "title": "茶馆大厅主视觉",
+      "data": {
+        "assetId": "img_lobby_bg",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "node-tiger-vfx",
+      "type": "asset",
+      "parentId": "grp-art",
+      "title": "猛虎啸林暴击立绘",
+      "data": {
+        "assetId": "img_tiger_spirit",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "node-banner-xianpai",
+      "type": "asset",
+      "parentId": "grp-art",
+      "title": "掀牌吃墩流苏金匾",
+      "data": {
+        "assetId": "img_banner_xianpai",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "node-card-back",
+      "type": "asset",
+      "parentId": "grp-art",
+      "title": "暗漆菱纹牌背",
+      "data": {
+        "assetId": "img_card_back",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "node-card-tian",
+      "type": "asset",
+      "parentId": "grp-art",
+      "title": "天牌 · 宋江木刻",
+      "data": {
+        "assetId": "img_woodcut_tian",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "node-card-menghu",
+      "type": "asset",
+      "parentId": "grp-art",
+      "title": "猛虎 · 武松木刻",
+      "data": {
+        "assetId": "img_woodcut_menghu",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "node-card-maolv",
+      "type": "asset",
+      "parentId": "grp-art",
+      "title": "毛驴 · 时迁木刻",
+      "data": {
+        "assetId": "img_woodcut_maolv",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "grp-audio",
+      "type": "group",
+      "title": "茶馆古筝 BGM 与 6 段好汉语音",
+      "data": {
+        "name": "茶馆古筝 BGM 与 6 段好汉语音"
+      }
+    },
+    {
+      "id": "node-bgm",
+      "type": "asset",
+      "parentId": "grp-audio",
+      "title": "茶馆古筝五声循环 BGM",
+      "data": {
+        "assetId": "aud_bgm_teahouse",
+        "mediaType": "audio"
+      }
+    },
+    {
+      "id": "node-vo-jiaoxian",
+      "type": "asset",
+      "parentId": "grp-audio",
+      "title": "语音 · 叫掀坐庄",
+      "data": {
+        "assetId": "aud_vo_jiaoxian",
+        "mediaType": "audio"
+      }
+    },
+    {
+      "id": "node-vo-xianpai",
+      "type": "asset",
+      "parentId": "grp-audio",
+      "title": "语音 · 掀牌吃墩",
+      "data": {
+        "assetId": "aud_vo_xianpai",
+        "mediaType": "audio"
+      }
+    },
+    {
+      "id": "node-vo-baizhen",
+      "type": "asset",
+      "parentId": "grp-audio",
+      "title": "语音 · 摆阵克毛驴",
+      "data": {
+        "assetId": "aud_vo_baizhen",
+        "mediaType": "audio"
+      }
+    },
+    {
+      "id": "node-vo-niuhu",
+      "type": "asset",
+      "parentId": "grp-audio",
+      "title": "语音 · 牛虎双煞",
+      "data": {
+        "assetId": "aud_vo_niuhu",
+        "mediaType": "audio"
+      }
+    },
+    {
+      "id": "node-vo-koudi",
+      "type": "asset",
+      "parentId": "grp-audio",
+      "title": "语音 · 绝杀抠底",
+      "data": {
+        "assetId": "aud_vo_koudi",
+        "mediaType": "audio"
+      }
+    },
+    {
+      "id": "node-vo-shoudi",
+      "type": "asset",
+      "parentId": "grp-audio",
+      "title": "语音 · 稳守底牌",
+      "data": {
+        "assetId": "aud_vo_shoudi",
+        "mediaType": "audio"
+      }
+    },
+    {
+      "id": "grp-promo",
+      "type": "group",
+      "title": "全平台商店宣传与 9:16 预告片",
+      "data": {
+        "name": "全平台商店宣传与 9:16 预告片"
+      }
+    },
+    {
+      "id": "node-trailer",
+      "type": "asset",
+      "parentId": "grp-promo",
+      "title": "9:16 竖屏实机宣传片",
+      "data": {
+        "assetId": "vid_promo_trailer",
+        "mediaType": "video"
+      }
+    },
+    {
+      "id": "node-og-cover",
+      "type": "asset",
+      "parentId": "grp-promo",
+      "title": "1200x630 商店横幅",
+      "data": {
+        "assetId": "img_og_cover",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "node-icon-512",
+      "type": "asset",
+      "parentId": "grp-promo",
+      "title": "512x512 应用图标",
+      "data": {
+        "assetId": "img_icon_512",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "grp-code",
+      "type": "group",
+      "title": "跨平台核心代码与发行工程",
+      "data": {
+        "name": "跨平台核心代码与发行工程"
+      }
+    },
+    {
+      "id": "node-index-html",
+      "type": "file",
+      "parentId": "grp-code",
+      "title": "H5 主入口 index.html",
+      "data": {
+        "path": "index.html"
+      }
+    },
+    {
+      "id": "node-src-dir",
+      "type": "file",
+      "parentId": "grp-code",
+      "title": "核心引擎与音频渲染 src/",
+      "data": {
+        "path": "src",
+        "directory": true
+      }
+    },
+    {
+      "id": "node-platform-dir",
+      "type": "file",
+      "parentId": "grp-code",
+      "title": "9平台适配器 platform/",
+      "data": {
+        "path": "platform",
+        "directory": true
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-gdd-art",
+      "source": "doc-gdd",
+      "target": "grp-art"
+    },
+    {
+      "id": "edge-gdd-audio",
+      "source": "doc-gdd",
+      "target": "grp-audio"
+    },
+    {
+      "id": "edge-gdd-promo",
+      "source": "doc-gdd",
+      "target": "grp-promo"
+    },
+    {
+      "id": "edge-gdd-code",
+      "source": "doc-gdd",
+      "target": "grp-code"
+    }
+  ]
+}

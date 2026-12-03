@@ -99,8 +99,9 @@ function buildMiniGameTarget(target, outDir, globalApiName) {
   fs.copyFileSync(path.join(ROOT, 'platform', ADAPTER_MAP[target]), path.join(outDir, 'platform', ADAPTER_MAP[target]));
   writePlatformFlags(path.join(outDir, 'platform'), target);
 
-  // 3. 拷贝精修运行时素材（仅 assets/extracted，不含 raw 备份）
+  // 3. 拷贝精修运行时素材与音频（仅 assets/extracted + assets/audio，不含 raw 备份）
   copyDirSync(path.join(ROOT, 'assets', 'extracted'), path.join(outDir, 'assets', 'extracted'));
+  copyDirSync(path.join(ROOT, 'assets', 'audio'), path.join(outDir, 'assets', 'audio'));
 
   // 4. 拷贝运行时与埋点（非 wechat 目录需从 minigame/ 复制）
   if (target !== 'wechat') {
@@ -156,6 +157,7 @@ function buildWebPackage(target, outDir, zipName) {
   }
   copyDirSync(path.join(ROOT, 'src'), path.join(outDir, 'src'));
   copyDirSync(path.join(ROOT, 'assets', 'extracted'), path.join(outDir, 'assets', 'extracted'));
+  copyDirSync(path.join(ROOT, 'assets', 'audio'), path.join(outDir, 'assets', 'audio'));
 
   // 注入对应平台适配脚本
   fs.mkdirSync(path.join(outDir, 'platform'), { recursive: true });

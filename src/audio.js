@@ -1,5 +1,6 @@
 // =========================================================================
-// Web Audio API 纯代码国风音效引擎（骨牌落案、翻牌拂风、战鼓虎啸、古筝五声、胜局锣鼓）
+// 国风多轨音频引擎：古风茶馆古筝循环 BGM + 6段梁山好汉语音 + Web Audio 骨牌/虎啸/锣鼓 SFX
+// 兼容 Web 浏览器 (HTMLAudioElement + Web Audio) 与微信/抖音/小红书小游戏 (InnerAudioContext)
 // =========================================================================
 const _rootAudio = typeof globalThis !== 'undefined' ? globalThis : (typeof GameGlobal !== 'undefined' ? GameGlobal : window);
 _rootAudio.LSHP = _rootAudio.LSHP || {};
@@ -7,10 +8,58 @@ _rootAudio.LSHP = _rootAudio.LSHP || {};
 (function (LSHP) {
   'use strict';
 
+  const VOICE_FILES = {
+    jiaoxian: 'assets/audio/vo_jiaoxian.mp3',
+    xianpai: 'assets/audio/vo_xianpai.mp3',
+    baizhen: 'assets/audio/vo_baizhen.mp3',
+    niuhu: 'assets/audio/vo_niuhu.mp3',
+    koudi: 'assets/audio/vo_koudi.mp3',
+    shoudi: 'assets/audio/vo_shoudi.mp3'
+  };
+  const BGM_FILE = 'assets/audio/bgm_teahouse.mp3';
+
   class SoundEngine {
     constructor() {
       this.ctx = null;
       this.muted = false;
+      this.bgmMuted = false;
+      this.voiceMuted = false;
+
+      this._bgmEl = null;
+      this._bgmBaseVol = 0.28;
+      this._bgmStarted = false;
+      this._bgmWasPlayingBeforeHide = false;
+
+      this._voicePool = Object.create(null);
+      this._mgVoiceCtx = null;
+      this._activeVoice = null;
+      this._lastVoiceKey = '';
+      this._lastVoiceAt = 0;
+      this._duckTimer = null;
+
+      this._bindVisibility();
+    }
+
+    _resolvePath(rel) {
+      if (LSHP.env && typeof LSHP.env.resolveAsset === 'function') {
+        return LSHP.env.resolveAsset(rel);
+      }
+      return rel;
+    }
+
+    _isMiniGameAudio() {
+      return !!(LSHP.env && LSHP.env.platformApi && typeof LSHP.env.platformApi.createInnerAudioContext === 'function');
+    }
+
+    _bindVisibility() {
+      try {
+        if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+          document.addEventListener('visibilitychange', () => {
+            if (document.hidden) this.pauseAll();
+            else this.resumeAll();
+          });
+        }
+      } catch (_) {}
     }
 
     init() {
@@ -25,6 +74,159 @@ _rootAudio.LSHP = _rootAudio.LSHP || {};
       if (this.ctx && this.ctx.state === 'suspended' && typeof this.ctx.resume === 'function') {
         try { this.ctx.resume(); } catch (_) {}
       }
+    }
+
+    startBgm() {
+      if (this.muted || this.bgmMuted) return;
+      try {
+        if (!this._bgmEl) {
+          const src = this._resolvePath(BGM_FILE);
+          if (this._isMiniGameAudio()) {
+            const inner = LSHP.env.platformApi.createInnerAudioContext();
+            inner.src = src;
+            inner.loop = true;
+            inner.volume = this._bgmBaseVol;
+            if (typeof inner.onError === 'function') inner.onError(() => {});
+            this._bgmEl = inner;
+          } else if (typeof Audio !== 'undefined') {
+            const el = new Audio(src);
+            el.loop = true;
+            el.preload = 'auto';
+            el.volume = this._bgmBaseVol;
+            this._bgmEl = el;
+          }
+        }
+        if (!this._bgmEl) return;
+
+        if (this._isMiniGameAudio()) {
+          if (!this._bgmStarted || this._bgmEl.paused) {
+            this._bgmEl.volume = this._bgmBaseVol;
+            this._bgmEl.play();
+            this._bgmStarted = true;
+          }
+        } else if (this._bgmEl.paused) {
+          this._bgmEl.volume = this._bgmBaseVol;
+          const p = this._bgmEl.play();
+          if (p && typeof p.then === 'function') {
+            p.then(() => { this._bgmStarted = true; }).catch(() => {});
+          } else {
+            this._bgmStarted = true;
+          }
+        }
+      } catch (_) {}
+    }
+
+    stopBgm() {
+      try {
+        if (this._bgmEl && typeof this._bgmEl.pause === 'function') {
+          this._bgmEl.pause();
+        }
+      } catch (_) {}
+    }
+
+    _duckBgm(ms = 2600) {
+      if (!this._bgmEl) return;
+      try {
+        this._bgmEl.volume = 0.09;
+        if (this._duckTimer) clearTimeout(this._duckTimer);
+        this._duckTimer = setTimeout(() => {
+          this._duckTimer = null;
+          if (this._bgmEl && !this.muted && !this.bgmMuted) {
+            try { this._bgmEl.volume = this._bgmBaseVol; } catch (_) {}
+          }
+        }, ms);
+      } catch (_) {}
+    }
+
+    setMuted(flag) {
+      this.muted = !!flag;
+      if (this.muted) {
+        this.stopBgm();
+        this.stopVoice();
+      } else {
+        this.init();
+        if (!this.bgmMuted) this.startBgm();
+      }
+    }
+
+    toggleMute() {
+      this.setMuted(!this.muted);
+      if (!this.muted) this.playClick();
+    }
+
+    setBgmMuted(flag) {
+      this.bgmMuted = !!flag;
+      if (this.bgmMuted) this.stopBgm();
+      else if (!this.muted) this.startBgm();
+    }
+
+    setVoiceMuted(flag) {
+      this.voiceMuted = !!flag;
+      if (this.voiceMuted) this.stopVoice();
+    }
+
+    pauseAll() {
+      this._bgmWasPlayingBeforeHide = !!(this._bgmEl && !this._bgmEl.paused);
+      this.stopBgm();
+      this.stopVoice();
+    }
+
+    resumeAll() {
+      if (this._bgmWasPlayingBeforeHide && !this.muted && !this.bgmMuted) {
+        this.startBgm();
+      }
+    }
+
+    stopVoice() {
+      try {
+        if (this._activeVoice && typeof this._activeVoice.pause === 'function') {
+          this._activeVoice.pause();
+          if ('currentTime' in this._activeVoice) this._activeVoice.currentTime = 0;
+        }
+        if (this._mgVoiceCtx && typeof this._mgVoiceCtx.stop === 'function') {
+          this._mgVoiceCtx.stop();
+        }
+      } catch (_) {}
+      this._activeVoice = null;
+    }
+
+    playVoice(key) {
+      if (this.muted || this.voiceMuted) return;
+      const rel = VOICE_FILES[key];
+      if (!rel) return;
+
+      const now = Date.now();
+      if (this._lastVoiceKey === key && now - this._lastVoiceAt < 900) return;
+      this._lastVoiceKey = key;
+      this._lastVoiceAt = now;
+
+      try {
+        const src = this._resolvePath(rel);
+        this.stopVoice();
+        this._duckBgm(2600);
+
+        if (this._isMiniGameAudio()) {
+          if (!this._mgVoiceCtx) {
+            this._mgVoiceCtx = LSHP.env.platformApi.createInnerAudioContext();
+            if (typeof this._mgVoiceCtx.onError === 'function') this._mgVoiceCtx.onError(() => {});
+          }
+          this._mgVoiceCtx.src = src;
+          this._mgVoiceCtx.volume = 0.94;
+          this._mgVoiceCtx.play();
+        } else if (typeof Audio !== 'undefined') {
+          let el = this._voicePool[key];
+          if (!el) {
+            el = new Audio(src);
+            el.preload = 'auto';
+            this._voicePool[key] = el;
+          }
+          el.currentTime = 0;
+          el.volume = 0.94;
+          this._activeVoice = el;
+          const p = el.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
+      } catch (_) {}
     }
 
     playClick() {
@@ -224,5 +426,7 @@ _rootAudio.LSHP = _rootAudio.LSHP || {};
     }
   }
 
+  LSHP.VOICE_FILES = VOICE_FILES;
+  LSHP.BGM_FILE = BGM_FILE;
   LSHP.sfx = new SoundEngine();
 })(_rootAudio.LSHP);

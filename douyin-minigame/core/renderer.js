@@ -222,11 +222,14 @@ _rootRenderer.LSHP = _rootRenderer.LSHP || {};
       },
       {
         id: 'menu_vfx', x: 356, y: 40, lbl: '暴击',
-        fn: () => { LSHP.triggerTigerVfx('掀牌吃墩', '猛虎啸林 · 威震梁山！', true); }
+        fn: () => {
+          LSHP.triggerTigerVfx('掀牌吃墩', '猛虎啸林 · 威震梁山！', true);
+          if (typeof LSHP.sfx.playVoice === 'function') LSHP.sfx.playVoice('xianpai');
+        }
       },
       {
         id: 'menu_mute', x: 408, y: 40, lbl: LSHP.sfx.muted ? '静音' : '古乐',
-        fn: () => { LSHP.sfx.muted = !LSHP.sfx.muted; if (!LSHP.sfx.muted) LSHP.sfx.playClick(); }
+        fn: () => { LSHP.sfx.toggleMute(); }
       }
     ];
     topIcons.forEach(ic => {
@@ -289,9 +292,8 @@ _rootRenderer.LSHP = _rootRenderer.LSHP || {};
       G.modal = 'CODEX';
       G.codexPage = 0;
     });
-    addBtn(ctx, 'table_mute', W - 76, 7, 66, 30, LSHP.sfx.muted ? '🔇 静音' : '🔊 音效', 'BRONZE', () => {
-      LSHP.sfx.muted = !LSHP.sfx.muted;
-      if (!LSHP.sfx.muted) LSHP.sfx.playClick();
+    addBtn(ctx, 'table_mute', W - 76, 7, 66, 30, LSHP.sfx.muted ? '🔇 静音' : '🔊 古乐', 'BRONZE', () => {
+      LSHP.sfx.toggleMute();
     });
 
     ctx.fillStyle = '#f5e2ba';
@@ -1170,19 +1172,33 @@ _rootRenderer.LSHP = _rootRenderer.LSHP || {};
         });
       });
 
-      // 音效与 AI 节奏开关
+      // 音效、古风配乐、好汉语音与 AI 节奏开关
       ctx.textAlign = 'left';
       ctx.fillStyle = '#4d2d14';
       ctx.font = 'bold 15px "STKaiti", serif';
-      ctx.fillText('古风音效：', mx + 26, my + 340);
-      addBtn(ctx, 'set_mute', mx + 150, my + 320, 210, 40, LSHP.sfx.muted ? '🔇 当前静音（点击开启）' : '🔊 当前开启（点击静音）', LSHP.sfx.muted ? 'BRONZE' : 'JADE', () => {
-        LSHP.sfx.muted = !LSHP.sfx.muted;
-        if (!LSHP.sfx.muted) LSHP.sfx.playClick();
+      ctx.fillText('全局音量：', mx + 26, my + 332);
+      addBtn(ctx, 'set_mute', mx + 142, my + 312, 224, 38, LSHP.sfx.muted ? '🔇 已静音（点击开启）' : '🔊 已开启（点击静音）', LSHP.sfx.muted ? 'BRONZE' : 'JADE', () => {
+        LSHP.sfx.toggleMute();
       });
 
       ctx.fillStyle = '#4d2d14';
-      ctx.fillText('对局节奏：', mx + 26, my + 408);
-      addBtn(ctx, 'set_speed', mx + 150, my + 388, 210, 40, LSHP.stats.fastAi ? '⚡ 畅快模式（点击切标准）' : '🍵 标准茶馆节奏（切畅快）', LSHP.stats.fastAi ? 'GOLD_RED' : 'BRONZE', () => {
+      ctx.fillText('茶馆古乐：', mx + 26, my + 388);
+      addBtn(ctx, 'set_bgm', mx + 142, my + 368, 224, 38, LSHP.sfx.bgmMuted ? '🎵 古筝已关（点击开启）' : '🎵 古筝播放（点击关闭）', LSHP.sfx.bgmMuted ? 'BRONZE' : 'JADE', () => {
+        LSHP.sfx.playClick();
+        LSHP.sfx.setBgmMuted(!LSHP.sfx.bgmMuted);
+      });
+
+      ctx.fillStyle = '#4d2d14';
+      ctx.fillText('好汉语音：', mx + 26, my + 444);
+      addBtn(ctx, 'set_voice', mx + 142, my + 424, 224, 38, LSHP.sfx.voiceMuted ? '🗣️ 语音已关（点击开启）' : '🗣️ 配音已开（点击试听）', LSHP.sfx.voiceMuted ? 'BRONZE' : 'JADE', () => {
+        LSHP.sfx.playClick();
+        LSHP.sfx.setVoiceMuted(!LSHP.sfx.voiceMuted);
+        if (!LSHP.sfx.voiceMuted && !LSHP.sfx.muted) LSHP.sfx.playVoice('xianpai');
+      });
+
+      ctx.fillStyle = '#4d2d14';
+      ctx.fillText('对局节奏：', mx + 26, my + 500);
+      addBtn(ctx, 'set_speed', mx + 142, my + 480, 224, 38, LSHP.stats.fastAi ? '⚡ 畅快模式（切标准）' : '🍵 标准茶馆（切畅快）', LSHP.stats.fastAi ? 'GOLD_RED' : 'BRONZE', () => {
         LSHP.sfx.playClick();
         LSHP.stats.fastAi = !LSHP.stats.fastAi;
         LSHP.saveStats();
@@ -1191,7 +1207,7 @@ _rootRenderer.LSHP = _rootRenderer.LSHP || {};
       ctx.fillStyle = '#6c492a';
       ctx.font = '12px "STKaiti", serif';
       ctx.textAlign = 'center';
-      ctx.fillText('提示：纯单机离线运行，所有战绩与偏好自动保存在本机浏览器。', W / 2, my + mh - 46);
+      ctx.fillText('提示：纯单机离线运行，所有战绩与偏好自动保存在本机设备。', W / 2, my + mh - 46);
     }
 
     ctx.restore();

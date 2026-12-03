@@ -51,6 +51,16 @@ function createMockMiniGamePlatform(name) {
     onWindowResize() {},
     onHide() {},
     onShow() {},
+    createInnerAudioContext: () => ({
+      src: '',
+      loop: false,
+      volume: 1,
+      paused: true,
+      play() { this.paused = false; events.push({ e: 'audio_play', d: this.src }); },
+      pause() { this.paused = true; },
+      stop() { this.paused = true; },
+      onError() {}
+    }),
     reportEvent: (e, d) => events.push({ e, d }),
     reportAnalytics: (e, d) => events.push({ e, d })
   };
@@ -129,8 +139,40 @@ test('WeChat / Douyin / Xiaohongshu Mini-Game runtimes boot cleanly under mock p
     await new Promise(r => setTimeout(r, 60));
     assert.equal(rt.LSHP.ASSETS.loaded, true, `${t.name} assets failed to load`);
     assert.equal(mock.events[0].e, 'launch');
+    rt.LSHP.sfx.startBgm();
+    rt.LSHP.sfx.playVoice('xianpai');
+    assert.ok(mock.events.some(ev => ev.e === 'audio_play' && ev.d.includes('bgm_teahouse.mp3')), `${t.name} BGM did not start`);
+    assert.ok(mock.events.some(ev => ev.e === 'audio_play' && ev.d.includes('vo_xianpai.mp3')), `${t.name} voiceover did not trigger`);
     rt.stop();
   }
+});
+
+test('studio audio assets (BGM + 6 hero voiceovers) and 9:16 promo trailer are bundled across targets', () => {
+  const audioFiles = [
+    'bgm_teahouse.mp3',
+    'vo_jiaoxian.mp3',
+    'vo_xianpai.mp3',
+    'vo_baizhen.mp3',
+    'vo_niuhu.mp3',
+    'vo_koudi.mp3',
+    'vo_shoudi.mp3'
+  ];
+  const dirs = [
+    path.join(ROOT, 'assets', 'audio'),
+    path.join(ROOT, 'minigame', 'assets', 'audio'),
+    path.join(ROOT, 'douyin-minigame', 'assets', 'audio'),
+    path.join(ROOT, 'dist', 'xiaohongshu', 'assets', 'audio'),
+    path.join(ROOT, 'release', 'taptap-h5', 'assets', 'audio'),
+    path.join(ROOT, 'release', 'web-h5', 'assets', 'audio')
+  ];
+  for (const d of dirs) {
+    for (const f of audioFiles) {
+      const fp = path.join(d, f);
+      assert.ok(fs.existsSync(fp) && fs.statSync(fp).size > 5000, `Missing or empty studio audio: ${fp}`);
+    }
+  }
+  const trailer = path.join(ROOT, 'release', 'promo', 'trailer.mp4');
+  assert.ok(fs.existsSync(trailer) && fs.statSync(trailer).size > 500_000, `Missing or small trailer: ${trailer}`);
 });
 
 test('TapTap and Web H5 release ZIP bundles exist and are non-empty', () => {

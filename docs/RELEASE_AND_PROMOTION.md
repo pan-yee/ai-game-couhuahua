@@ -1,8 +1,8 @@
-# 《梁山花牌局 · 陕西四十八张传统花花牌》全平台发布与商店资料手册 (`v1.0.0`)
+# 《梁山花牌局 · 陕西四十八张传统花花牌》全平台发布与商店资料手册 (`v1.1.0`)
 
-> 参照《喵塔叠叠乐》多平台发布体系构建  
+> 参照《喵塔叠叠乐》多平台发布体系构建，并已接入 OhMyGame Studio 设计与资产画布 (`canvas/`)  
 > 在线试玩：**[GitHub Pages](https://pan-yee.github.io/ai-game-couhuahua/)** · **[Netlify](https://couhuahua-panyee.netlify.app/)** · **[Cloudflare Pages](https://ai-game-couhuahua.pages.dev/)**  
-> 仓库与发布包：**[GitHub Repository](https://github.com/pan-yee/ai-game-couhuahua)** · **[GitHub Release v1.0.0](https://github.com/pan-yee/ai-game-couhuahua/releases/tag/v1.0.0)**
+> 仓库与发布包：**[GitHub Repository](https://github.com/pan-yee/ai-game-couhuahua)** · **[GitHub Release v1.1.0](https://github.com/pan-yee/ai-game-couhuahua/releases/tag/v1.1.0)**
 
 ---
 
@@ -10,15 +10,15 @@
 
 | 平台 | 产物 / 标识 | 体积 | 当前状态 | 交付/上架方式 |
 | :--- | :--- | :--- | :--- | :--- |
-| **GitHub Pages** | `origin/main` + `og-cover.jpg` | 2.7 MB | **已上线（HTTP 200）** | https://pan-yee.github.io/ai-game-couhuahua/ （已配 OpenGraph/SEO 与仓库 Topics） |
-| **Netlify** | `couhuahua-panyee` | 2.7 MB | **已上线（HTTP 200）** | https://couhuahua-panyee.netlify.app/ （公开免登录） |
-| **Cloudflare Pages** | `ai-game-couhuahua` | 2.7 MB | **已上线（HTTP 200）** | https://ai-game-couhuahua.pages.dev/ （边缘缓存 + 双源容灾） |
-| **微信小游戏** | `minigame/` (`WechatAdapter`) | **2.70 MB / 4 MB** | **打包验证通过，待填 AppID 传开发版** | 微信开发者工具导入 `minigame/` 或填写真实 `appid` 后执行 `npm run upload:wechat` |
-| **抖音小游戏** | `douyin-minigame/` (`DouyinAdapter`) | **2.70 MB / 4 MB** | **打包验证通过，待填 `tt...` AppID 上传** | 字节开发者工具导入 `douyin-minigame/`，已集成侧边栏复访与录屏接口 |
-| **小红书小游戏** | `dist/xiaohongshu/` (`XiaohongshuAdapter`) | **2.70 MB / 4 MB** | **打包验证通过，待配 `XHS_APPID` 上传** | 执行 `npm run build:xiaohongshu` / `npm run upload:xiaohongshu` |
-| **TapTap 小游戏** | `release/taptap-h5-1.0.0.zip` (`TapTapAdapter`) | **2.96 MB** | **标准 H5 ZIP 包已生成（同步挂 GitHub Release）** | 登录 TapTap 开发者中心上传 `taptap-h5-1.0.0.zip`，竖屏 `450×800` |
-| **itch.io / Game Jolt** | `release/liangshan-huahuapai-h5-1.0.0.zip` | **2.96 MB** | **海外免软著 H5 ZIP 与商店图包已就绪** | 上传 ZIP（勾选 `Play in browser`，Viewport `450×800`）+ `release/promo/itch-cover.jpg` |
-| **CrazyGames / Poki** | `release/liangshan-huahuapai-h5-1.0.0.zip` | **2.96 MB** | **零外链离线 H5 包与 `og-cover.jpg` 已就绪** | 上传 ZIP + `release/promo/og-cover.jpg` 与 5 张实机截图 |
+| **GitHub Pages** | `origin/main` + `og-cover.jpg` + `assets/audio/` | 3.0 MB | **已上线（HTTP 200）** | https://pan-yee.github.io/ai-game-couhuahua/ （已配 OpenGraph/SEO 与仓库 Topics） |
+| **Netlify** | `couhuahua-panyee` | 3.0 MB | **已上线（HTTP 200）** | https://couhuahua-panyee.netlify.app/ （公开免登录） |
+| **Cloudflare Pages** | `ai-game-couhuahua` | 3.0 MB | **已上线（HTTP 200）** | https://ai-game-couhuahua.pages.dev/ （边缘缓存 + 双源容灾） |
+| **微信小游戏** | `minigame/` (`WechatAdapter`) | **2.95 MB / 4 MB** | **打包验证通过（含古筝BGM+6段语音）** | 微信开发者工具导入 `minigame/` 或填写真实 `appid` 后执行 `npm run upload:wechat` |
+| **抖音小游戏** | `douyin-minigame/` (`DouyinAdapter`) | **2.95 MB / 4 MB** | **打包验证通过（含古筝BGM+6段语音）** | 字节开发者工具导入 `douyin-minigame/`，已集成侧边栏复访与录屏接口 |
+| **小红书小游戏** | `dist/xiaohongshu/` (`XiaohongshuAdapter`) | **2.94 MB / 4 MB** | **打包验证通过（含古筝BGM+6段语音）** | 执行 `npm run build:xiaohongshu` / `npm run upload:xiaohongshu` |
+| **TapTap 小游戏** | `release/taptap-h5-1.1.0.zip` (`TapTapAdapter`) | **3.13 MB** | **标准 H5 ZIP 包已生成（同步挂 GitHub Release）** | 登录 TapTap 开发者中心上传 `taptap-h5-1.1.0.zip` + `release/promo/trailer.mp4`，竖屏 `450×800` |
+| **itch.io / Game Jolt** | `release/liangshan-huahuapai-h5-1.1.0.zip` | **3.12 MB** | **海外免软著 H5 ZIP 与商店图/视频包已就绪** | 上传 ZIP（勾选 `Play in browser`，Viewport `450×800`）+ `release/promo/itch-cover.jpg` |
+| **CrazyGames / Poki** | `release/liangshan-huahuapai-h5-1.1.0.zip` | **3.12 MB** | **零外链离线 H5 包、9:16 宣传片与封面已就绪** | 上传 ZIP + `release/promo/og-cover.jpg`、`release/promo/trailer.mp4` 与 5 张实机截图 |
 
 ---
 
@@ -78,3 +78,4 @@ npm run upload:xiaohongshu
 3. `icon-512.png`（`512×512`）：微信 / 抖音 / 小红书 / TapTap 方形应用图标
 4. `xhs-cover.jpg`（`900×1200`）：小红书 3:4 竖版图文封面
 5. `screenshots/01-lobby.png` ~ `05-scroll-settlement.png`：5 张 900×1600 高清实机截图（大厅、48张牌谱、天眼窥底叫庄、水墨金虎暴击、卷轴结算）
+6. `trailer.mp4`（`720×1280` 9:16 30fps 12.5秒 H.264/AAC）：融合古筝 BGM 与 3 段好汉语音的竖屏实机宣传片（供抖音、微信视频号、小红书、TapTap 与 itch.io 使用）

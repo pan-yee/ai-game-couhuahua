@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "assets": {
+    "img_lobby_bg": {
+      "name": "古风茶馆大厅主视觉",
+      "path": "assets/extracted/lobby_bg.jpg",
+      "description": "宋江与武松对坐暗木烛火茶馆的大厅主背景，内置开局切磋、规则、排行热区。"
+    },
+    "img_tiger_spirit": {
+      "name": "水墨金焰猛虎暴击立绘",
+      "path": "assets/extracted/tiger_spirit.png",
+      "description": "触发掀牌吃墩、牛虎双煞、摆阵克毛驴、绝杀抠底时的全屏咆哮猛虎特效立绘。"
+    },
+    "img_banner_xianpai": {
+      "name": "掀牌吃墩流苏金匾",
+      "path": "assets/extracted/banner_xianpai.png",
+      "description": "掀牌压制吃墩触发时的朱砂描金流苏书法牌匾。"
+    },
+    "img_card_back": {
+      "name": "暗漆菱纹花牌牌背",
+      "path": "assets/extracted/card_back_lacquer.png",
+      "description": "48张陕西花花牌的深红暗漆菱格牌背，用于中央暗底与暗扣垫牌。"
+    },
+    "img_woodcut_tian": {
+      "name": "天牌 · 及时雨宋江木刻",
+      "path": "assets/extracted/woodcut_tian.png",
+      "description": "48张牌库至尊双张稀缺牌：天牌（牌力100）明代水浒木刻人物版画。"
+    },
+    "img_woodcut_menghu": {
+      "name": "猛虎 · 行者武松木刻",
+      "path": "assets/extracted/woodcut_menghu.png",
+      "description": "双张稀缺强牌猛虎（牌力88），可与卧牛组成牛虎双煞。"
+    },
+    "img_woodcut_maolv": {
+      "name": "毛驴 · 鼓上蚤时迁木刻",
+      "path": "assets/extracted/woodcut_maolv.png",
+      "description": "四张常驻特色牌毛驴，组成三伏可被梅十+长三+板凳正宗摆阵克制。"
+    },
+    "img_icon_512": {
+      "name": "全平台商店 512 图标",
+      "path": "release/promo/icon-512.png",
+      "description": "微信/抖音/小红书小游戏与 TapTap 统一高清方形应用图标。"
+    },
+    "img_og_cover": {
+      "name": "社交分享与商店横幅封面",
+      "path": "og-cover.jpg",
+      "description": "1200x630 Open Graph 与 TapTap/网页商店展示横幅。"
+    },
+    "aud_bgm_teahouse": {
+      "name": "古风茶馆古筝五声循环 BGM",
+      "path": "assets/audio/bgm_teahouse.mp3",
+      "description": "20秒无缝循环茶馆配乐（古筝拨弦、琵琶点缀、竹笛悠扬、木鱼轻敲），支持语音闪避。",
+      "audio": {
+        "kind": "bgm",
+        "loop": true,
+        "durationSec": 20.0,
+        "format": "mp3"
+      }
+    },
+    "aud_vo_jiaoxian": {
+      "name": "语音 · 叫掀坐庄",
+      "path": "assets/audio/vo_jiaoxian.mp3",
+      "description": "好汉叫掀坐庄亮底语音：这局洒家叫掀坐庄，亮底牌！",
+      "audio": {
+        "kind": "voice",
+        "trigger": "handleBidDecision",
+        "format": "mp3"
+      }
+    },
+    "aud_vo_xianpai": {
+      "name": "语音 · 掀牌吃墩",
+      "path": "assets/audio/vo_xianpai.mp3",
+      "description": "大牌压制掀牌吃墩暴击语音：掀牌吃墩，横扫千军！",
+      "audio": {
+        "kind": "voice",
+        "trigger": "executePlay_tigerVfx",
+        "format": "mp3"
+      }
+    },
+    "aud_vo_baizhen": {
+      "name": "语音 · 摆阵克毛驴",
+      "path": "assets/audio/vo_baizhen.mp3",
+      "description": "梅十长三板凳专克毛驴三伏语音：正宗摆阵，专克毛驴！",
+      "audio": {
+        "kind": "voice",
+        "trigger": "BAIZHEN",
+        "format": "mp3"
+      }
+    },
+    "aud_vo_niuhu": {
+      "name": "语音 · 牛虎双煞",
+      "path": "assets/audio/vo_niuhu.mp3",
+      "description": "卧牛猛虎齐出语音：卧牛猛虎齐出，威震景阳！",
+      "audio": {
+        "kind": "voice",
+        "trigger": "NIUHU",
+        "format": "mp3"
+      }
+    },
+    "aud_vo_koudi": {
+      "name": "语音 · 绝杀抠底",
+      "path": "assets/audio/vo_koudi.mp3",
+      "description": "末墩闲家翻盘抠底语音：末墩奇袭，绝杀抠底！",
+      "audio": {
+        "kind": "voice",
+        "trigger": "finishMatch_kouDi",
+        "format": "mp3"
+      }
+    },
+    "aud_vo_shoudi": {
+      "name": "语音 · 稳守底牌",
+      "path": "assets/audio/vo_shoudi.mp3",
+      "description": "庄家稳守底牌胜局语音：稳守底牌，旗开得胜！",
+      "audio": {
+        "kind": "voice",
+        "trigger": "finishMatch_shouDi",
+        "format": "mp3"
+      }
+    },
+    "vid_promo_trailer": {
+      "name": "9:16 全平台竖屏宣传预告片",
+      "path": "release/promo/trailer.mp4",
+      "description": "12.5秒 720x1280 30fps 实机剪辑预告片，融合古筝BGM与3段好汉语音，用于抖音/视频号/TapTap/itch.io。"
+    }
+  }
+}

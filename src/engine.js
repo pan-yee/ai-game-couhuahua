@@ -288,6 +288,7 @@ _rootEngine.LSHP = _rootEngine.LSHP || {};
     G.phase = 'REVEAL_BOTTOM';
     G.bottomFlips = [0, -0.25, -0.5];
     LSHP.sfx.playFlip();
+    if (typeof LSHP.sfx.playVoice === 'function') LSHP.sfx.playVoice('jiaoxian');
     showToast(`【${G.seats[G.dealerSeat].name}】坐庄！三张底牌亮底示众，即将收底埋三牌…`, 110);
 
     setTimeout(() => {
@@ -455,6 +456,11 @@ _rootEngine.LSHP = _rootEngine.LSHP || {};
             : (pat.type === 'XIDUI' ? '天牌红八同辉 · 喜对至尊！'
               : (pat.type === 'LIANGZI' ? '四张量子降世 · 横扫八荒！' : '猛虎啸林 · 掀牌破阵！')));
         triggerTigerVfx(vfxTitle, vfxSub, useOfficialBanner);
+        if (typeof LSHP.sfx.playVoice === 'function') {
+          if (specialCounter === '摆阵克毛驴' || pat.type === 'BAIZHEN') LSHP.sfx.playVoice('baizhen');
+          else if (pat.type === 'NIUHU') LSHP.sfx.playVoice('niuhu');
+          else LSHP.sfx.playVoice('xianpai');
+        }
       }
     } else {
       const nowMs = LSHP.env ? LSHP.env.now() : Date.now();
@@ -594,6 +600,9 @@ _rootEngine.LSHP = _rootEngine.LSHP || {};
       triggerTigerVfx('绝杀抠底', `末墩奇袭 · 狂揽 +${bottomBonus} 底牌墩！`, false);
     }
     LSHP.sfx.playWinFanfare(playerWon);
+    if (typeof LSHP.sfx.playVoice === 'function') {
+      LSHP.sfx.playVoice(isKouDi ? 'koudi' : 'shoudi');
+    }
   }
 
   // =========================================================================

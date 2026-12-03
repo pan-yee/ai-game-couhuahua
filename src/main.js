@@ -76,6 +76,7 @@ window.LSHP = window.LSHP || {};
   canvas.addEventListener('pointerdown', (e) => {
     const { x: px, y: py } = toLogical(e);
     LSHP.sfx.init();
+    if (typeof LSHP.sfx.startBgm === 'function') LSHP.sfx.startBgm();
 
     // 1. 优先响应界面按钮（逆序保证弹窗按钮置顶）
     for (let i = G.buttons.length - 1; i >= 0; i--) {

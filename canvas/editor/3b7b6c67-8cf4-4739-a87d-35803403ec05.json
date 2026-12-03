@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "view": "canvas",
+  "fitView": true,
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.6
+  },
+  "nodes": {
+    "grp-design": {
+      "x": 40,
+      "y": 40,
+      "width": 520,
+      "height": 420
+    },
+    "doc-gdd": {
+      "x": 30,
+      "y": 60,
+      "width": 460,
+      "height": 330
+    },
+    "grp-art": {
+      "x": 620,
+      "y": 40,
+      "width": 1240,
+      "height": 580
+    },
+    "node-lobby-bg": {
+      "x": 30,
+      "y": 60
+    },
+    "node-tiger-vfx": {
+      "x": 320,
+      "y": 60
+    },
+    "node-banner-xianpai": {
+      "x": 620,
+      "y": 60
+    },
+    "node-card-back": {
+      "x": 920,
+      "y": 60
+    },
+    "node-card-tian": {
+      "x": 30,
+      "y": 320
+    },
+    "node-card-menghu": {
+      "x": 320,
+      "y": 320
+    },
+    "node-card-maolv": {
+      "x": 620,
+      "y": 320
+    },
+    "grp-audio": {
+      "x": 620,
+      "y": 670,
+      "width": 1240,
+      "height": 460
+    },
+    "node-bgm": {
+      "x": 30,
+      "y": 60
+    },
+    "node-vo-jiaoxian": {
+      "x": 340,
+      "y": 60
+    },
+    "node-vo-xianpai": {
+      "x": 640,
+      "y": 60
+    },
+    "node-vo-baizhen": {
+      "x": 940,
+      "y": 60
+    },
+    "node-vo-niuhu": {
+      "x": 30,
+      "y": 250
+    },
+    "node-vo-koudi": {
+      "x": 340,
+      "y": 250
+    },
+    "node-vo-shoudi": {
+      "x": 640,
+      "y": 250
+    },
+    "grp-promo": {
+      "x": 40,
+      "y": 510,
+      "width": 520,
+      "height": 620
+    },
+    "node-trailer": {
+      "x": 30,
+      "y": 60
+    },
+    "node-og-cover": {
+      "x": 270,
+      "y": 60
+    },
+    "node-icon-512": {
+      "x": 270,
+      "y": 310
+    },
+    "grp-code": {
+      "x": 40,
+      "y": 1180,
+      "width": 1820,
+      "height": 260
+    },
+    "node-index-html": {
+      "x": 30,
+      "y": 60
+    },
+    "node-src-dir": {
+      "x": 380,
+      "y": 60
+    },
+    "node-platform-dir": {
+      "x": 740,
+      "y": 60
+    }
+  }
+}

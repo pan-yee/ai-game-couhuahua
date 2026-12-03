@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "mainDocumentId": "gdd-liangshan-huahuapai",
+  "boards": [
+    {
+      "id": "3b7b6c67-8cf4-4739-a87d-35803403ec05",
+      "name": "梁山花牌局 · 设计与资产画布"
+    }
+  ],
+  "documents": [
+    {
+      "id": "gdd-liangshan-huahuapai",
+      "title": "梁山花牌局（陕西48张传统花花牌）游戏设计文档"
+    }
+  ]
+}

@@ -136,6 +136,7 @@ function createRuntime(platform, frames) {
     if (!touch) return;
     const { x: px, y: py } = toLogical(touch);
     LSHP.sfx.init();
+    if (typeof LSHP.sfx.startBgm === 'function') LSHP.sfx.startBgm();
 
     for (let i = G.buttons.length - 1; i >= 0; i--) {
       const b = G.buttons[i];
@@ -239,10 +240,12 @@ function createRuntime(platform, frames) {
     platform.onHide(() => {
       running = false;
       if (rafId) cancelFrame(rafId);
+      if (LSHP.sfx && typeof LSHP.sfx.pauseAll === 'function') LSHP.sfx.pauseAll();
     });
   }
   if (typeof platform.onShow === 'function') {
     platform.onShow(() => {
+      if (LSHP.sfx && typeof LSHP.sfx.resumeAll === 'function') LSHP.sfx.resumeAll();
       if (!running) {
         running = true;
         lastTs = env.now();
