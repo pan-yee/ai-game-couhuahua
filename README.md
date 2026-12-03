@@ -15,7 +15,13 @@
   - **鲁智深**（豪爽激进）与 **花荣**（沉稳算牌）双人格 AI 同桌切磋。
 - **绿色合规奖励体系**：采用「荣誉竹筹 + 忠义星章」本地存档，无筹码与涉赌元素。
 
-## 本地运行与 GitHub Pages 部署
+## 在线试玩
+
+- **GitHub Pages**：https://pan-yee.github.io/ai-game-couhuahua/
+- **Netlify**：https://couhuahua-panyee.netlify.app/
+- **Cloudflare Pages**：https://ai-game-couhuahua.pages.dev/
+
+## 本地运行与部署
 
 - **本地试玩**：直接用浏览器打开 `index.html`，或在项目根目录运行任意静态服务（如 `python -m http.server 8080`）访问 `http://localhost:8080`。
-- **GitHub Pages**：仓库已包含 `.nojekyll` 与 `.github/workflows/deploy-pages.yml`，推送至 GitHub 并在 `Settings -> Pages` 选择 `GitHub Actions` 即可自动发布。
+- **资源说明**：`assets/raw/` 保存了 5 张原始概念效果图与 8 将木刻原图，`assets/extracted/` 为运行时实际加载的精修素材。
