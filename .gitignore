@@ -1,0 +1,9 @@
+# Local raw source concept backups (only assets/extracted/ is needed at runtime)
+assets/raw/
+
+# Deploy & OS caches
+.netlify/
+.wrangler/
+node_modules/
+.DS_Store
+Thumbs.db
