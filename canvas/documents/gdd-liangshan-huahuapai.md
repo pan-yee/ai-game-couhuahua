@@ -27,18 +27,18 @@
 - **牌背与牌面木刻插画**：`card_back_lacquer.png`（暗漆菱纹牌背）、`seal_red_peony.png`（朱砂牡丹花印）、14 幅 `woodcut_<cardId>.png` 明代水浒木刻牌面（通过 `src/assets.js` 高精实时烘焙成 1:3.11 纸骨牌）。
 - **特效与 UI 组件**：`tiger_spirit.png`（水墨金焰猛虎暴击立绘）、`banner_xianpai.png`（掀牌吃墩流苏金匾）、`btn_ankou.png` / `btn_xianpai.png` / `btn_again.png`（核心操作原画按钮）、`scroll_top.png` / `scroll_bottom.png` / `scroll_brocade_l.png` / `scroll_brocade_r.png`（结算古卷轴）、`medal_1..3.png`（金银铜月桂奖章）、`avatar_{songjiang,wusong,luzhishen,huarong}.png`（四位好汉圆像）。
 
-### 3.2 多轨国风音频资产 (`assets/audio/` + `src/audio.js`)
-- **古风循环 BGM**：`bgm_teahouse.mp3`（20s 无缝五声古筝、琵琶、竹笛与木鱼茶馆配乐，支持播报自动闪避 Ducking 与切后台自动暂停）。
-- **6 段水浒好汉中文语音**：
-  - `vo_jiaoxian.mp3` — 叫掀坐庄亮底触发
-  - `vo_xianpai.mp3` — 大牌掀牌吃墩暴击触发
-  - `vo_baizhen.mp3` — 梅十长三板凳「正宗摆阵克毛驴」触发
-  - `vo_niuhu.mp3` — 卧牛猛虎双煞齐出触发
-  - `vo_koudi.mp3` — 末墩奇袭「绝杀抠底」结算触发
-  - `vo_shoudi.mp3` — 庄家「稳守底牌」胜局结算触发
+### 3.2 Google AI Studio 多轨国风音频资产 (`assets/audio/` + `src/audio.js`)
+- **Lyria 3.5 古风循环 BGM**：`bgm_teahouse.mp3`（由 `lyria-3.5` 原生创作的 45s 无缝循环茶馆古筝、琵琶、竹笛与木鱼配乐，另于 `release/promo/bgm_teahouse_lyria35_full.mp3` 存档 176s 完整母带；支持播报结束自动回升 Ducking 与切后台自动暂停）。
+- **Gemini 3.8 Flash TTS 6 段水浒好汉中文语音**：
+  - `vo_jiaoxian.mp3` (`Fenrir`) — 叫掀坐庄亮底触发
+  - `vo_xianpai.mp3` (`Fenrir`) — 大牌掀牌吃墩暴击触发
+  - `vo_baizhen.mp3` (`Orus`) — 梅十长三板凳「正宗摆阵克毛驴」触发
+  - `vo_niuhu.mp3` (`Fenrir`) — 卧牛猛虎双煞齐出触发
+  - `vo_koudi.mp3` (`Orus`) — 末墩奇袭「绝杀抠底」结算触发
+  - `vo_shoudi.mp3` (`Charon`) — 庄家「稳守底牌」胜局结算触发
 - **Web Audio 实时拟音**：骨牌脆击紫檀木案声、翻牌拂风、战鼓虎啸、胜局锣鼓。
 
 ### 3.3 宣传物料与 9 平台发行架构 (`release/promo/`, `platform/`, `scripts/build-platform.js`)
-- **竖屏 9:16 宣传预告片**：`release/promo/trailer.mp4`（720×1280 30fps，含古筝 BGM + 3 段好汉语音混音），供抖音、微信视频号、小红书、TapTap 与 itch.io 投放。
+- **Gemini Omni 1.2 Flash 竖屏 9:16 电影级预告片**：`release/promo/trailer.mp4`（720×1280 24fps 12秒，武松举牌猛摔、墨浪与金焰猛虎跃出牌面、水墨祥云牌匾收尾，带原生音效），供抖音、微信视频号、小红书、TapTap 与 itch.io 投放。
 - **商店封面套装**：`og-cover.jpg`（1200×630）、`release/promo/itch-cover.jpg`、`release/promo/xhs-cover.jpg`、`release/promo/icon-512.png` 及 5 张实机高清截图。
-- **全平台统一构建**：一套 `src/` 核心无缝输出 GitHub Pages、Netlify、Cloudflare Pages、TapTap H5、itch.io/Web H5 及微信/抖音/小红书小游戏（主包均严格 `< 4.00 MB`，当前 `2.95 MB`）。
+- **全平台统一构建**：一套 `src/` 核心无缝输出 GitHub Pages、Netlify、Cloudflare Pages、TapTap H5、itch.io/Web H5 及微信/抖音/小红书小游戏（主包均严格 `< 4.00 MB`）。

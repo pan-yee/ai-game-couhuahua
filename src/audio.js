@@ -124,16 +124,23 @@ _rootAudio.LSHP = _rootAudio.LSHP || {};
       } catch (_) {}
     }
 
-    _duckBgm(ms = 2600) {
+    _restoreBgmSoon() {
+      if (this._duckTimer) {
+        clearTimeout(this._duckTimer);
+        this._duckTimer = null;
+      }
+      if (this._bgmEl && !this.muted && !this.bgmMuted) {
+        try { this._bgmEl.volume = this._bgmBaseVol; } catch (_) {}
+      }
+    }
+
+    _duckBgm(ms = 4800) {
       if (!this._bgmEl) return;
       try {
-        this._bgmEl.volume = 0.09;
+        this._bgmEl.volume = 0.08;
         if (this._duckTimer) clearTimeout(this._duckTimer);
         this._duckTimer = setTimeout(() => {
-          this._duckTimer = null;
-          if (this._bgmEl && !this.muted && !this.bgmMuted) {
-            try { this._bgmEl.volume = this._bgmBaseVol; } catch (_) {}
-          }
+          this._restoreBgmSoon();
         }, ms);
       } catch (_) {}
     }
@@ -203,25 +210,27 @@ _rootAudio.LSHP = _rootAudio.LSHP || {};
       try {
         const src = this._resolvePath(rel);
         this.stopVoice();
-        this._duckBgm(2600);
+        this._duckBgm(5000);
 
         if (this._isMiniGameAudio()) {
           if (!this._mgVoiceCtx) {
             this._mgVoiceCtx = LSHP.env.platformApi.createInnerAudioContext();
-            if (typeof this._mgVoiceCtx.onError === 'function') this._mgVoiceCtx.onError(() => {});
+            if (typeof this._mgVoiceCtx.onError === 'function') this._mgVoiceCtx.onError(() => this._restoreBgmSoon());
+            if (typeof this._mgVoiceCtx.onEnded === 'function') this._mgVoiceCtx.onEnded(() => this._restoreBgmSoon());
           }
           this._mgVoiceCtx.src = src;
-          this._mgVoiceCtx.volume = 0.94;
+          this._mgVoiceCtx.volume = 0.96;
           this._mgVoiceCtx.play();
         } else if (typeof Audio !== 'undefined') {
           let el = this._voicePool[key];
           if (!el) {
             el = new Audio(src);
             el.preload = 'auto';
+            el.addEventListener('ended', () => this._restoreBgmSoon());
             this._voicePool[key] = el;
           }
           el.currentTime = 0;
-          el.volume = 0.94;
+          el.volume = 0.96;
           this._activeVoice = el;
           const p = el.play();
           if (p && typeof p.catch === 'function') p.catch(() => {});

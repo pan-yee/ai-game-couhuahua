@@ -13,16 +13,18 @@
 - **便捷操作与双人格 AI**：
   - 支持点击组合角标或双击手牌一键选整组、横向划选多张、上划快捷掀牌，以及键盘 `Enter/Space` 掀牌、`H` 锦囊、`K` 暗扣。
   - **鲁智深**（豪爽激进）与 **花荣**（沉稳算牌）双人格 AI 同桌切磋。
-- **国风茶馆古乐与好汉配音（v1.1.0 新增）**：内置 20 秒无缝循环古筝/琵琶/竹笛茶馆 BGM（播报自动闪避、切后台自动暂停），以及 6 段水浒好汉中文语音（叫掀坐庄、掀牌吃墩、正宗摆阵克毛驴、牛虎双煞、绝杀抠底、稳守底牌），支持在「设置」中独立开关古乐与配音；全端（Web 与微信/抖音/小红书小游戏）统一兼容。
+- **Google AI Studio 原生多轨古乐与好汉配音（v1.2.0 升级）**：
+  - **Lyria 3.5 古风茶馆循环配乐**：45 秒无缝循环古筝、琵琶、竹笛原声（另附 176 秒未剪辑原声母带于 Release），支持语音播报自动闪避与切后台自动暂停；
+  - **Gemini 3.8 Flash TTS 6 段水浒好汉中文配音**：`Fenrir / Orus / Charon` 三声线演绎叫掀坐庄、掀牌吃墩、正宗摆阵克毛驴、牛虎双煞、绝杀抠底与稳守底牌，支持「设置」中独立开关与试听，全端（Web 与微信/抖音/小红书小游戏）统一兼容。
 - **绿色合规奖励体系**：采用「荣誉竹筹 + 忠义星章」本地存档，无筹码与涉赌元素。
-- **OhMyGame Studio 资产画布与 9:16 宣传预告片**：完整接入 `canvas/` 设计与资产画布（通过 `canvas_check` 校验），并附 12.5 秒 720×1280 竖屏实机宣传片 [release/promo/trailer.mp4](release/promo/trailer.mp4)。
+- **OhMyGame Studio 资产画布与 Gemini Omni 1.2 Flash 电影级预告片**：完整接入 `canvas/` 设计与资产画布（通过 `canvas_check` 校验），并附由 **Gemini Omni 1.2 Flash** 驱动原画生成的 12 秒 9:16 电影级宣传片 [release/promo/trailer.mp4](release/promo/trailer.mp4)（武松摔牌、金焰猛虎跃出、水墨牌匾收尾）。
 
 ## 在线试玩
 
 - **GitHub Pages**：https://pan-yee.github.io/ai-game-couhuahua/
 - **Netlify**：https://couhuahua-panyee.netlify.app/
 - **Cloudflare Pages**：https://ai-game-couhuahua.pages.dev/
-- **发布包与 9:16 宣传片下载（TapTap / itch.io / Game Jolt / CrazyGames）**：[GitHub Release v1.1.0](https://github.com/pan-yee/ai-game-couhuahua/releases/tag/v1.1.0)
+- **发布包、原声母带与 9:16 电影级预告片下载（TapTap / itch.io / Game Jolt / CrazyGames）**：[GitHub Release v1.2.0](https://github.com/pan-yee/ai-game-couhuahua/releases/tag/v1.2.0)
 
 ## 全平台构建与测试（参照《喵塔叠叠乐》多平台架构）
 

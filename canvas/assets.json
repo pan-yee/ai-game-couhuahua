@@ -47,80 +47,112 @@
       "description": "1200x630 Open Graph 与 TapTap/网页商店展示横幅。"
     },
     "aud_bgm_teahouse": {
-      "name": "古风茶馆古筝五声循环 BGM",
+      "name": "Lyria 3.5 古风茶馆古筝五声循环 BGM (45s)",
       "path": "assets/audio/bgm_teahouse.mp3",
-      "description": "20秒无缝循环茶馆配乐（古筝拨弦、琵琶点缀、竹笛悠扬、木鱼轻敲），支持语音闪避。",
+      "description": "由 Google AI Studio Lyria 3.5 原生创作并精修的 45 秒无缝循环茶馆古筝/琵琶/竹笛配乐，支持语音闪避与全端小游戏打包。",
+      "prompt": "Traditional Chinese antique teahouse background music for a Ming-dynasty Water Margin card game. Pure instrumental pentatonic melody led by crisp plucked guzheng and warm pipa, accompanied by gentle bamboo dizi flute phrases and subtle wooden clapper percussion.",
       "audio": {
         "kind": "bgm",
+        "model": "lyria-3.5",
         "loop": true,
-        "durationSec": 20.0,
+        "durationSec": 45.0,
+        "format": "mp3"
+      }
+    },
+    "aud_bgm_lyria35_full": {
+      "name": "Lyria 3.5 完整版 3 分钟茶馆原声母带",
+      "path": "release/promo/bgm_teahouse_lyria35_full.mp3",
+      "description": "Lyria 3.5 生成的 176 秒未剪辑完整茶馆古风原声母带，随 Release 与宣传包归档。",
+      "audio": {
+        "kind": "bgm",
+        "model": "lyria-3.5",
+        "durationSec": 176.3,
         "format": "mp3"
       }
     },
     "aud_vo_jiaoxian": {
-      "name": "语音 · 叫掀坐庄",
+      "name": "Gemini 3.8 TTS · 叫掀坐庄",
       "path": "assets/audio/vo_jiaoxian.mp3",
-      "description": "好汉叫掀坐庄亮底语音：这局洒家叫掀坐庄，亮底牌！",
+      "description": "Gemini 3.8 Flash TTS (Fenrir) 演绎鲁智深豪气叫掀坐庄语音：这局洒家叫掀坐庄，亮底牌！",
+      "prompt": "这局洒家叫掀坐庄，亮底牌！",
       "audio": {
         "kind": "voice",
+        "model": "gemini-3.8-flash-tts",
+        "voiceId": "Fenrir",
         "trigger": "handleBidDecision",
         "format": "mp3"
       }
     },
     "aud_vo_xianpai": {
-      "name": "语音 · 掀牌吃墩",
+      "name": "Gemini 3.8 TTS · 掀牌吃墩",
       "path": "assets/audio/vo_xianpai.mp3",
-      "description": "大牌压制掀牌吃墩暴击语音：掀牌吃墩，横扫千军！",
+      "description": "Gemini 3.8 Flash TTS (Fenrir) 演绎武松猛虎暴击战吼：掀牌吃墩，横扫千军！",
+      "prompt": "掀牌吃墩，横扫千军！",
       "audio": {
         "kind": "voice",
+        "model": "gemini-3.8-flash-tts",
+        "voiceId": "Fenrir",
         "trigger": "executePlay_tigerVfx",
         "format": "mp3"
       }
     },
     "aud_vo_baizhen": {
-      "name": "语音 · 摆阵克毛驴",
+      "name": "Gemini 3.8 TTS · 摆阵克毛驴",
       "path": "assets/audio/vo_baizhen.mp3",
-      "description": "梅十长三板凳专克毛驴三伏语音：正宗摆阵，专克毛驴！",
+      "description": "Gemini 3.8 Flash TTS (Orus) 演绎军师破阵喝彩：正宗摆阵，专克毛驴！",
+      "prompt": "正宗摆阵，专克毛驴！",
       "audio": {
         "kind": "voice",
+        "model": "gemini-3.8-flash-tts",
+        "voiceId": "Orus",
         "trigger": "BAIZHEN",
         "format": "mp3"
       }
     },
     "aud_vo_niuhu": {
-      "name": "语音 · 牛虎双煞",
+      "name": "Gemini 3.8 TTS · 牛虎双煞",
       "path": "assets/audio/vo_niuhu.mp3",
-      "description": "卧牛猛虎齐出语音：卧牛猛虎齐出，威震景阳！",
+      "description": "Gemini 3.8 Flash TTS (Fenrir) 演绎双兽组合威慑台词：卧牛猛虎齐出，威震景阳！",
+      "prompt": "卧牛猛虎齐出，威震景阳！",
       "audio": {
         "kind": "voice",
+        "model": "gemini-3.8-flash-tts",
+        "voiceId": "Fenrir",
         "trigger": "NIUHU",
         "format": "mp3"
       }
     },
     "aud_vo_koudi": {
-      "name": "语音 · 绝杀抠底",
+      "name": "Gemini 3.8 TTS · 绝杀抠底",
       "path": "assets/audio/vo_koudi.mp3",
-      "description": "末墩闲家翻盘抠底语音：末墩奇袭，绝杀抠底！",
+      "description": "Gemini 3.8 Flash TTS (Orus) 演绎末墩翻盘绝杀语音：末墩奇袭，绝杀抠底！",
+      "prompt": "末墩奇袭，绝杀抠底！",
       "audio": {
         "kind": "voice",
+        "model": "gemini-3.8-flash-tts",
+        "voiceId": "Orus",
         "trigger": "finishMatch_kouDi",
         "format": "mp3"
       }
     },
     "aud_vo_shoudi": {
-      "name": "语音 · 稳守底牌",
+      "name": "Gemini 3.8 TTS · 稳守底牌",
       "path": "assets/audio/vo_shoudi.mp3",
-      "description": "庄家稳守底牌胜局语音：稳守底牌，旗开得胜！",
+      "description": "Gemini 3.8 Flash TTS (Charon) 演绎宋江沉稳胜局语音：稳守底牌，旗开得胜！",
+      "prompt": "稳守底牌，旗开得胜！",
       "audio": {
         "kind": "voice",
+        "model": "gemini-3.8-flash-tts",
+        "voiceId": "Charon",
         "trigger": "finishMatch_shouDi",
         "format": "mp3"
       }
     },
     "vid_promo_trailer": {
-      "name": "9:16 全平台竖屏宣传预告片",
+      "name": "Gemini Omni 1.2 Flash 9:16 电影级预告片",
       "path": "release/promo/trailer.mp4",
-      "description": "12.5秒 720x1280 30fps 实机剪辑预告片，融合古筝BGM与3段好汉语音，用于抖音/视频号/TapTap/itch.io。"
+      "description": "由 Google AI Studio Gemini Omni 1.2 Flash 直接驱动原画生成的 12 秒 720x1280 9:16 电影级动效宣传片（武松摔牌、金焰猛虎跃出、水墨祥云牌匾收尾，含原生声效）。",
+      "prompt": "Cinematic vertical 9:16 Ming-dynasty Chinese woodblock-illustration game trailer bringing the reference antique teahouse scene to life. Wu Song slams traditional narrow Chinese woodblock domino cards onto the wooden table, unleashing a roaring golden-flame spirit tiger and ending on a golden-lit wooden scroll banner."
     }
   }
 }
