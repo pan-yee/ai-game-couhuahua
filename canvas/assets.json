@@ -153,6 +153,11 @@
       "path": "release/promo/trailer.mp4",
       "description": "由 Google AI Studio Gemini Omni 1.2 Flash 直接驱动原画生成的 12 秒 720x1280 9:16 电影级动效宣传片（武松摔牌、金焰猛虎跃出、水墨祥云牌匾收尾，含原生声效）。",
       "prompt": "Cinematic vertical 9:16 Ming-dynasty Chinese woodblock-illustration game trailer bringing the reference antique teahouse scene to life. Wu Song slams traditional narrow Chinese woodblock domino cards onto the wooden table, unleashing a roaring golden-flame spirit tiger and ending on a golden-lit wooden scroll banner."
+    },
+    "vid_gameplay_demo": {
+      "name": "OhMyGame game_use 9:16 真机实录演示视频",
+      "path": "release/promo/gameplay_demo.mp4",
+      "description": "由 OhMyGame 桌面客户端 game_use 固定种子 2026048 实机录制的 23.4 秒 720x1280 30fps 带音画游玩视频，完整展示大厅开局、天眼窥底、叫掀亮底、埋底、升级版牛虎双煞与三伏破阵水墨金虎暴击。"
     }
   }
 }

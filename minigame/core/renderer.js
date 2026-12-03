@@ -802,82 +802,180 @@ _rootRenderer.LSHP = _rootRenderer.LSHP || {};
     const v = G.tigerVfx;
     if (!v.active) return;
 
-    const alpha = v.t < 0.14 ? v.t / 0.14 : (v.t > 0.78 ? (1 - v.t) / 0.22 : 1);
+    const alpha = v.t < 0.12 ? v.t / 0.12 : (v.t > 0.80 ? (1 - v.t) / 0.20 : 1);
     ctx.save();
     ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
 
-    // 水墨暗场聚光，让咆哮金虎与朱砂牌匾瞬间跃出屏幕
-    ctx.fillStyle = 'rgba(8,3,1,0.44)';
+    // 1. 水墨暗场聚光 + 初瞬金焰闪光（Hit-Flash）
+    ctx.fillStyle = 'rgba(7,3,1,0.58)';
     ctx.fillRect(0, 44, W, H - 44);
+    if (v.t < 0.15) {
+      const flashA = (1 - v.t / 0.15) * 0.28;
+      ctx.fillStyle = `rgba(255,224,140,${flashA.toFixed(3)})`;
+      ctx.fillRect(0, 44, W, H - 44);
+    }
 
-    // 水墨暗金径向冲击光爆
-    const rad = 52 + v.t * 215;
-    const rg = ctx.createRadialGradient(W / 2, H * 0.34, 12, W / 2, H * 0.34, rad);
-    rg.addColorStop(0, 'rgba(255,214,98,0.72)');
-    rg.addColorStop(0.5, 'rgba(196,46,20,0.32)');
-    rg.addColorStop(1, 'rgba(20,8,2,0)');
+    // 2. 放射状水墨金芒速度线（围绕猛虎爆发中心）
+    const cx = W / 2, cy = H * 0.305;
+    ctx.save();
+    ctx.translate(cx, cy);
+    for (let i = 0; i < 24; i++) {
+      const ang = (i / 24) * Math.PI * 2 + v.t * 0.22;
+      const rIn = 78 + (i % 3) * 16 + v.t * 32;
+      const rOut = 210 + (i % 4) * 32 + v.t * 70;
+      ctx.strokeStyle = i % 2 === 0 ? 'rgba(255,212,96,0.22)' : 'rgba(220,64,28,0.18)';
+      ctx.lineWidth = i % 3 === 0 ? 2.4 : 1.2;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(ang) * rIn, Math.sin(ang) * rIn);
+      ctx.lineTo(Math.cos(ang) * rOut, Math.sin(ang) * rOut);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // 3. 双层水墨暗金径向冲击光爆（无缝托底金虎立绘）
+    const rad = 64 + v.t * 225;
+    const rg = ctx.createRadialGradient(cx, cy, 14, cx, cy, rad);
+    rg.addColorStop(0, 'rgba(255,224,116,0.78)');
+    rg.addColorStop(0.45, 'rgba(208,58,20,0.34)');
+    rg.addColorStop(0.8, 'rgba(32,12,4,0.14)');
+    rg.addColorStop(1, 'rgba(12,5,2,0)');
     ctx.fillStyle = rg;
     ctx.beginPath();
-    ctx.arc(W / 2, H * 0.34, rad, 0, Math.PI * 2);
+    ctx.arc(cx, cy, rad, 0, Math.PI * 2);
     ctx.fill();
 
-    // 复用图 4 咆哮水墨金虎立绘（已彻底清除英文与无关HUD，带弹性扑击缩放）
+    // 4. 咆哮水墨金虎立绘（弹性扑击缩放 + 柔和羽化融入暗场）
     if (ASSETS.raw.tigerSpirit) {
-      const bounce = v.t < 0.22
-        ? 0.65 + 0.45 * Math.sin((v.t / 0.22) * Math.PI * 0.5)
-        : 1.05 + (v.t - 0.22) * 0.08;
-      const tw = 340 * bounce;
-      const th = 232 * bounce;
+      const bounce = v.t < 0.20
+        ? 0.62 + 0.48 * Math.sin((v.t / 0.20) * Math.PI * 0.5)
+        : 1.06 + (v.t - 0.20) * 0.08;
+      const tw = 348 * bounce;
+      const th = 238 * bounce;
       ctx.save();
-      ctx.translate(W / 2 + 8, H * 0.295);
+      ctx.translate(cx + 6, H * 0.292);
       ctx.drawImage(ASSETS.raw.tigerSpirit, -tw / 2, -th / 2, tw, th);
       ctx.restore();
     }
 
-    // 纯中文狂草副标题（绝无英文 COMBO/CRITICAL）
+    // 5. 纯中文狂草副标题（带暗金描边光晕）
     ctx.save();
     ctx.translate(W / 2, H * 0.415);
-    ctx.font = 'bold 17px "STKaiti", "Kaiti SC", "KaiTi", serif';
+    ctx.font = 'bold 17.5px "STKaiti", "Kaiti SC", "KaiTi", serif';
     ctx.textAlign = 'center';
-    ctx.strokeStyle = '#240b03';
-    ctx.lineWidth = 4;
+    ctx.shadowColor = 'rgba(255,190,60,0.6)';
+    ctx.shadowBlur = 10;
+    ctx.strokeStyle = '#220902';
+    ctx.lineWidth = 4.5;
     ctx.strokeText(v.sub, 0, 0);
-    ctx.fillStyle = '#ffe588';
+    ctx.fillStyle = '#ffe994';
     ctx.fillText(v.sub, 0, 0);
     ctx.restore();
 
-    // 中央主横幅：若为「掀牌吃墩」直接复用图 4 华丽流苏牌匾；特殊牌型则渲染同规格动态书法金匾
+    // 6. 中央主横幅：掀牌吃墩复用原画流苏牌匾；特殊牌型渲染明代双金线雕花朱砂金匾 + 流光 + 朱砂小印
     const bw = 310, bh = 148;
-    const bx = (W - bw) / 2, by = H * 0.41;
+    const by = H * 0.41;
+    const bScale = v.t < 0.16
+      ? 0.68 + 0.44 * Math.sin((v.t / 0.16) * Math.PI * 0.5)
+      : (v.t < 0.24 ? 1.12 - ((v.t - 0.16) / 0.08) * 0.12 : 1.0);
+
     if (v.useBannerImg && ASSETS.raw.bannerXianpai) {
-      const bScale = v.t < 0.18 ? 0.72 + 0.34 * (v.t / 0.18) : 1.0;
       ctx.save();
       ctx.translate(W / 2, by + bh / 2);
       ctx.scale(bScale, bScale);
       ctx.drawImage(ASSETS.raw.bannerXianpai, -bw / 2, -bh / 2, bw, bh);
       ctx.restore();
     } else {
-      const pbw = 276, pbh = 62, pbx = (W - pbw) / 2, pby = H * 0.445;
+      const pbw = 292, pbh = 68;
+      const pcx = W / 2, pcy = H * 0.482;
       ctx.save();
-      ctx.shadowColor = 'rgba(255,180,58,0.65)';
-      ctx.shadowBlur = 18;
-      roundRectPath(ctx, pbx, pby, pbw, pbh, 14);
-      const bg = ctx.createLinearGradient(pbx, pby, pbx, pby + pbh);
-      bg.addColorStop(0, '#c82d1c');
-      bg.addColorStop(0.55, '#8f170d');
-      bg.addColorStop(1, '#580c06');
+      ctx.translate(pcx, pcy);
+      ctx.scale(bScale, bScale);
+
+      // 左右锦缎金穗垂饰
+      [-pbw / 2 + 6, pbw / 2 - 6].forEach(tx => {
+        ctx.fillStyle = '#d99a32';
+        ctx.fillRect(tx - 2, pbh / 2 - 2, 4, 22);
+        ctx.fillStyle = '#b92618';
+        ctx.beginPath();
+        ctx.moveTo(tx - 5, pbh / 2 + 18);
+        ctx.lineTo(tx + 5, pbh / 2 + 18);
+        ctx.lineTo(tx + 3, pbh / 2 + 34);
+        ctx.lineTo(tx - 3, pbh / 2 + 34);
+        ctx.closePath();
+        ctx.fill();
+      });
+
+      // 朱砂漆金主体牌匾
+      ctx.shadowColor = 'rgba(255,176,48,0.72)';
+      ctx.shadowBlur = 22;
+      roundRectPath(ctx, -pbw / 2, -pbh / 2, pbw, pbh, 12);
+      const bg = ctx.createLinearGradient(0, -pbh / 2, 0, pbh / 2);
+      bg.addColorStop(0, '#d1331e');
+      bg.addColorStop(0.5, '#96190d');
+      bg.addColorStop(1, '#550b05');
       ctx.fillStyle = bg;
       ctx.fill();
       ctx.shadowBlur = 0;
-      ctx.strokeStyle = '#ffd974';
-      ctx.lineWidth = 2.8;
+
+      // 牌匾斜向鎏金流光扫过
+      ctx.save();
+      roundRectPath(ctx, -pbw / 2 + 2, -pbh / 2 + 2, pbw - 4, pbh - 4, 10);
+      ctx.clip();
+      const sweepX = -pbw * 0.8 + v.t * pbw * 2.2;
+      ctx.translate(sweepX, 0);
+      ctx.rotate(0.32);
+      const swg = ctx.createLinearGradient(-34, 0, 34, 0);
+      swg.addColorStop(0, 'rgba(255,244,196,0)');
+      swg.addColorStop(0.5, 'rgba(255,244,196,0.34)');
+      swg.addColorStop(1, 'rgba(255,244,196,0)');
+      ctx.fillStyle = swg;
+      ctx.fillRect(-36, -pbh, 72, pbh * 2);
+      ctx.restore();
+
+      // 外粗金框 + 内细回纹金线
+      roundRectPath(ctx, -pbw / 2, -pbh / 2, pbw, pbh, 12);
+      ctx.strokeStyle = '#ffe082';
+      ctx.lineWidth = 3;
       ctx.stroke();
 
-      ctx.fillStyle = '#fff5d4';
+      roundRectPath(ctx, -pbw / 2 + 5, -pbh / 2 + 5, pbw - 10, pbh - 10, 8);
+      ctx.strokeStyle = 'rgba(255,222,128,0.58)';
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+
+      // 四角古风雕金铆钉装饰
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sy]) => {
+        ctx.fillStyle = '#ffe28a';
+        ctx.beginPath();
+        ctx.arc(sx * (pbw / 2 - 13), sy * (pbh / 2 - 13), 2.8, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // 书法烫金大字（带深墨立体浮雕）
       ctx.font = 'bold 34px "STKaiti", "Kaiti SC", "KaiTi", serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(v.title, W / 2, pby + pbh / 2 + 1);
+      ctx.fillStyle = 'rgba(28,6,2,0.75)';
+      ctx.fillText(v.title, -8, 3);
+      ctx.strokeStyle = '#471206';
+      ctx.lineWidth = 2.5;
+      ctx.strokeText(v.title, -10, 1);
+      ctx.fillStyle = '#fff5d0';
+      ctx.fillText(v.title, -10, 1);
+
+      // 右侧朱砂小篆方印
+      const sealX = pbw / 2 - 42, sealY = -14;
+      ctx.fillStyle = '#d92a1c';
+      roundRectPath(ctx, sealX, sealY, 26, 26, 3);
+      ctx.fill();
+      ctx.strokeStyle = '#ffdf88';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.fillStyle = '#fff4d2';
+      ctx.font = 'bold 14px "STKaiti", "Kaiti SC", serif';
+      const sealChar = v.title.includes('抠') ? '绝' : ((v.title.includes('摆') || v.title.includes('破')) ? '破' : '煞');
+      ctx.fillText(sealChar, sealX + 13, sealY + 13.5);
+
       ctx.restore();
     }
 
@@ -935,17 +1033,21 @@ _rootRenderer.LSHP = _rootRenderer.LSHP || {};
       ctx.restore();
     });
 
-    // 吃墩飘字
+    // 吃墩飘字（带暗金胶囊描边，绝不与手牌重叠）
     G.floatingTexts.forEach(ft => {
       ctx.save();
       ctx.globalAlpha = Math.max(0, ft.life);
-      ctx.font = 'bold 24px "STKaiti", "Kaiti SC", serif';
+      roundRectPath(ctx, ft.x - 42, ft.y - 17, 84, 30, 15);
+      ctx.fillStyle = 'rgba(28,12,5,0.82)';
+      ctx.fill();
+      ctx.strokeStyle = '#ffd76a';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.font = 'bold 20px "STKaiti", "Kaiti SC", serif';
       ctx.textAlign = 'center';
-      ctx.strokeStyle = '#240f05';
-      ctx.lineWidth = 4;
-      ctx.strokeText(ft.text, ft.x, ft.y);
+      ctx.textBaseline = 'middle';
       ctx.fillStyle = ft.col;
-      ctx.fillText(ft.text, ft.x, ft.y);
+      ctx.fillText(ft.text, ft.x, ft.y - 1);
       ctx.restore();
     });
 

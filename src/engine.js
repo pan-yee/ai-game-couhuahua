@@ -526,7 +526,7 @@ _rootEngine.LSHP = _rootEngine.LSHP || {};
 
     G.floatingTexts.push({
       x: winnerIdx === 0 ? W / 2 : (winnerIdx === 1 ? W - 66 : 66),
-      y: winnerIdx === 0 ? H - 250 : 148,
+      y: winnerIdx === 0 ? 374 : 158,
       text: `+${trickWorth}墩`,
       col: '#ffd76a',
       life: 1
@@ -697,7 +697,11 @@ _rootEngine.LSHP = _rootEngine.LSHP || {};
     G.selectedUids.clear();
     cards.forEach(c => G.selectedUids.add(c.uid));
     const pat = LSHP.evaluatePattern(cards);
-    if (pat) showToast(`一键选组：${pat.label}`, 85);
+    if (pat) {
+      showToast(`一键选组：${pat.label}`, 85);
+      const firstVis = G.handVisuals[cards[0].uid];
+      if (firstVis) spawnPetals(firstVis.x + 22, firstVis.y + 18, 10);
+    }
   }
 
   function updateEngine(dtMs) {

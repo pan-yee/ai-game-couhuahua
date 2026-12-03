@@ -79,4 +79,5 @@ npm run upload:xiaohongshu
 4. `xhs-cover.jpg`（`900×1200`）：小红书 3:4 竖版图文封面
 5. `screenshots/01-lobby.png` ~ `05-scroll-settlement.png`：5 张 900×1600 高清实机截图（大厅、48张牌谱、天眼窥底叫庄、水墨金虎暴击、卷轴结算）
 6. `trailer.mp4`（`720×1280` 9:16 24fps 12秒 H.264/AAC）：由 **Gemini Omni 1.2 Flash** 生成的电影级竖屏预告片（武松摔牌、金焰猛虎破牌而出、古风牌匾收尾，供抖音、微信视频号、小红书、TapTap 与 itch.io 投放）
-7. `bgm_teahouse_lyria35_full.mp3`（176 秒 4.14 MB）：由 **Lyria 3.5** 生成的完整 3 分钟茶馆古风原声母带（游戏中内置其 45 秒无缝循环精编版）
+7. `gameplay_demo.mp4`（`720×1280` 9:16 30fps 23.4秒 H.264/AAC）：由 **OhMyGame Desktop `game_use`** 实机录制的带原声完整实机试玩演示视频（天眼窥底 → 叫掀亮底 → 埋底 → 升级版「牛虎双煞」「三伏破阵」金虎暴击）
+8. `bgm_teahouse_lyria35_full.mp3`（176 秒 4.14 MB）：由 **Lyria 3.5** 生成的完整 3 分钟茶馆古风原声母带（游戏中内置其 45 秒无缝循环精编版）
