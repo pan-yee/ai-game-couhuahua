@@ -2,7 +2,8 @@
 
 > 参照《喵塔叠叠乐》多平台发布体系构建，全面接入 OhMyGame Studio 画布、`game_use` 确定性试玩桥接与 Google AI Studio 原生视听模型 (`Lyria 3.5` + `Gemini 3.8 Flash TTS` + `Gemini Omni 1.2 Flash`)  
 > 在线试玩：**[GitHub Pages](https://pan-yee.github.io/ai-game-couhuahua/)** · **[Netlify](https://couhuahua-panyee.netlify.app/)** · **[Cloudflare Pages](https://ai-game-couhuahua.pages.dev/)**  
-> 仓库与发布包：**[GitHub Repository](https://github.com/pan-yee/ai-game-couhuahua)** · **[GitHub Release v1.3.0](https://github.com/pan-yee/ai-game-couhuahua/releases/tag/v1.3.0)**
+> 仓库与发布包：**[GitHub Repository](https://github.com/pan-yee/ai-game-couhuahua)** · **[GitHub Release v1.3.0](https://github.com/pan-yee/ai-game-couhuahua/releases/tag/v1.3.0)**  
+> 配套宣发文档：**[海内外一键推广文案包](SOCIAL_PROMO_KIT.md)** · **[10 天全平台内容日历](TEN_POST_CONTENT_CALENDAR.md)** · **[版本日志](../CHANGELOG.md)**
 
 ---
 

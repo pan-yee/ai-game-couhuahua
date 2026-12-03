@@ -31,4 +31,4 @@
 - **本地试玩**：`npm start`（访问 `http://127.0.0.1:4173`）或直接双击 `index.html`
 - **一键构建全端包体**（微信 `minigame/`、抖音 `douyin-minigame/`、小红书 `dist/xiaohongshu/`、TapTap ZIP、海外 H5 ZIP）：`npm run build:all`
 - **自动化验证与 4MB 主包体积校验**：`npm test`
-- **完整多平台发布与商店文案手册**：见 [docs/RELEASE_AND_PROMOTION.md](docs/RELEASE_AND_PROMOTION.md)（商店图标、封面与 5 张实机截图见 `release/promo/`）
+- **完整多平台发布与社媒推广资料**：见 [docs/RELEASE_AND_PROMOTION.md](docs/RELEASE_AND_PROMOTION.md)、[docs/SOCIAL_PROMO_KIT.md](docs/SOCIAL_PROMO_KIT.md)、[docs/TEN_POST_CONTENT_CALENDAR.md](docs/TEN_POST_CONTENT_CALENDAR.md) 与 [CHANGELOG.md](CHANGELOG.md)（商店图标、封面、5 张实机截图与双宣传视频见 `release/promo/`）

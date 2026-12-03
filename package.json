@@ -13,7 +13,10 @@
     "build:xiaohongshu": "node scripts/build-platform.js --target=xiaohongshu",
     "build:taptap": "node scripts/build-platform.js --target=taptap",
     "build:h5": "node scripts/build-platform.js --target=h5",
+    "build:crazygames": "node scripts/build-platform.js --target=crazygames",
+    "build:platform": "node scripts/build-platform.js",
     "build:all": "node scripts/build-platform.js --target=all",
+    "fortify:wechat": "node scripts/fortify-wechat.js",
     "upload:wechat": "node scripts/upload-wechat.js",
     "upload:xiaohongshu": "node scripts/upload-xiaohongshu.js"
   }

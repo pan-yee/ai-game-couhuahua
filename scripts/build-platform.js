@@ -18,7 +18,7 @@ const { directoryBytes, checkBytes } = require('./package-budget');
 
 const ROOT = path.resolve(__dirname, '..');
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
-const VALID_TARGETS = ['wechat', 'douyin', 'xiaohongshu', 'taptap', 'h5', 'all'];
+const VALID_TARGETS = ['wechat', 'douyin', 'xiaohongshu', 'taptap', 'h5', 'crazygames', 'all'];
 const MINIGAME_BUDGET = 4 * 1024 * 1024; // 4 MB 微信/抖音/小红书主包上限
 
 const CORE_FILES = ['env.js', 'cards.js', 'rules.js', 'audio.js', 'assets.js', 'engine.js', 'renderer.js'];
@@ -141,10 +141,12 @@ function buildMiniGameTarget(target, outDir, globalApiName) {
     fs.writeFileSync(path.join(outDir, 'openDataContext', 'index.js'), "'use strict';\n", 'utf8');
   }
 
-  // 7. 主包体积预算校验（≤ 4 MB）
+  // 7. 主包体积预算校验（≤ 4 MB）并同步输出可归档/分发 ZIP
   const bytes = directoryBytes(outDir);
   checkBytes(`${target} (${path.relative(ROOT, outDir)})`, bytes, MINIGAME_BUDGET);
-  return { target, outDir, bytes };
+  const zipPath = path.join(ROOT, 'release', `${target}-minigame-${pkg.version}.zip`);
+  zipDir(outDir, zipPath);
+  return { target, outDir, bytes, zipPath };
 }
 
 function buildWebPackage(target, outDir, zipName) {
@@ -183,8 +185,9 @@ function buildTarget(target) {
   if (target === 'xiaohongshu') return buildMiniGameTarget('xiaohongshu', path.join(ROOT, 'dist', 'xiaohongshu'), 'xhs');
   if (target === 'taptap') return buildWebPackage('taptap', path.join(ROOT, 'release', 'taptap-h5'), `taptap-h5-${pkg.version}.zip`);
   if (target === 'h5') return buildWebPackage('h5', path.join(ROOT, 'release', 'web-h5'), `liangshan-huahuapai-h5-${pkg.version}.zip`);
+  if (target === 'crazygames') return buildWebPackage('crazygames', path.join(ROOT, 'release', 'crazygames-h5'), `crazygames-h5-${pkg.version}.zip`);
   if (target === 'all') {
-    return ['wechat', 'douyin', 'xiaohongshu', 'taptap', 'h5'].map(t => buildTarget(t));
+    return ['wechat', 'douyin', 'xiaohongshu', 'taptap', 'h5', 'crazygames'].map(t => buildTarget(t));
   }
   throw new Error(`Unsupported target "${target}". Expected one of: ${VALID_TARGETS.join(', ')}`);
 }

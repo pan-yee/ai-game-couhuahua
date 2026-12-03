@@ -202,9 +202,17 @@ test('OhMyGame playtest bridge supports deterministic deck seeding and state sna
   assert.equal(snap.seats.length, 3);
 });
 
-test('TapTap and Web H5 release ZIP bundles exist and are non-empty', () => {
+test('All 6 platform release ZIP bundles exist and are non-empty', () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
-  for (const z of [`taptap-h5-${pkg.version}.zip`, `liangshan-huahuapai-h5-${pkg.version}.zip`]) {
+  const zips = [
+    `wechat-minigame-${pkg.version}.zip`,
+    `douyin-minigame-${pkg.version}.zip`,
+    `xiaohongshu-minigame-${pkg.version}.zip`,
+    `taptap-h5-${pkg.version}.zip`,
+    `liangshan-huahuapai-h5-${pkg.version}.zip`,
+    `crazygames-h5-${pkg.version}.zip`
+  ];
+  for (const z of zips) {
     const zp = path.join(ROOT, 'release', z);
     assert.ok(fs.existsSync(zp), `Missing release zip: ${zp}`);
     assert.ok(fs.statSync(zp).size > 1_000_000, `Release zip suspiciously small: ${zp}`);
