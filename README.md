@@ -21,10 +21,12 @@
 
 ## 在线试玩
 
+- **Game Jolt（海外免软著直玩）**：https://gamejolt.com/games/liangshan-huahuapai/1125204
 - **GitHub Pages**：https://pan-yee.github.io/ai-game-couhuahua/
 - **Netlify**：https://couhuahua-panyee.netlify.app/
 - **Cloudflare Pages**：https://ai-game-couhuahua.pages.dev/
-- **全平台发布包、原声母带、电影预告片与实机演示下载（TapTap / itch.io / Game Jolt / CrazyGames）**：[GitHub Release v1.3.0](https://github.com/pan-yee/ai-game-couhuahua/releases/tag/v1.3.0)
+- **TapTap 小游戏**：AppID `1124735`（`智能预审 0 风险` 已提审）
+- **全平台 6 端 ZIP 包、原声母带、电影预告片与实机演示下载**：[GitHub Release v1.3.0](https://github.com/pan-yee/ai-game-couhuahua/releases/tag/v1.3.0)
 
 ## 全平台构建与测试（参照《喵塔叠叠乐》多平台架构）
 

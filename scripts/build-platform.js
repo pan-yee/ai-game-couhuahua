@@ -179,13 +179,48 @@ function buildWebPackage(target, outDir, zipName) {
   return { target, outDir, zipPath };
 }
 
+function buildCrazyGamesFlat(outDir, zipName) {
+  fs.rmSync(outDir, { recursive: true, force: true });
+  fs.mkdirSync(outDir, { recursive: true });
+
+  // 1. 扁平化拷贝 index.html（重写为同级扁平路径，适配 CrazyGames 无子目录直传要求）
+  let html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  html = html
+    .replaceAll('src="src/', 'src="')
+    .replaceAll('src="platform/', 'src="')
+    .replaceAll('assets/extracted/', '');
+  fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf8');
+
+  // 2. 扁平化拷贝核心 JS 与平台桥接（重写素材相对前缀为扁平根目录）
+  for (const file of fs.readdirSync(path.join(ROOT, 'src'))) {
+    let code = fs.readFileSync(path.join(ROOT, 'src', file), 'utf8');
+    if (file === 'assets.js') code = code.replaceAll('assets/extracted/', '');
+    if (file === 'audio.js') code = code.replaceAll('assets/audio/', '');
+    fs.writeFileSync(path.join(outDir, file), code, 'utf8');
+  }
+  fs.copyFileSync(path.join(ROOT, 'platform', 'PlatformManager.js'), path.join(outDir, 'PlatformManager.js'));
+
+  // 3. 扁平化拷贝全部图片与音频素材到根目录（零文件名冲突）
+  for (const dir of [path.join(ROOT, 'assets', 'extracted'), path.join(ROOT, 'assets', 'audio')]) {
+    if (!fs.existsSync(dir)) continue;
+    for (const f of fs.readdirSync(dir)) {
+      const sp = path.join(dir, f);
+      if (fs.statSync(sp).isFile()) fs.copyFileSync(sp, path.join(outDir, f));
+    }
+  }
+
+  const zipPath = path.join(ROOT, 'release', zipName);
+  zipDir(outDir, zipPath);
+  return { target: 'crazygames', outDir, zipPath };
+}
+
 function buildTarget(target) {
   if (target === 'wechat') return buildMiniGameTarget('wechat', path.join(ROOT, 'minigame'), 'wx');
   if (target === 'douyin') return buildMiniGameTarget('douyin', path.join(ROOT, 'douyin-minigame'), 'tt');
   if (target === 'xiaohongshu') return buildMiniGameTarget('xiaohongshu', path.join(ROOT, 'dist', 'xiaohongshu'), 'xhs');
   if (target === 'taptap') return buildWebPackage('taptap', path.join(ROOT, 'release', 'taptap-h5'), `taptap-h5-${pkg.version}.zip`);
   if (target === 'h5') return buildWebPackage('h5', path.join(ROOT, 'release', 'web-h5'), `liangshan-huahuapai-h5-${pkg.version}.zip`);
-  if (target === 'crazygames') return buildWebPackage('crazygames', path.join(ROOT, 'release', 'crazygames-h5'), `crazygames-h5-${pkg.version}.zip`);
+  if (target === 'crazygames') return buildCrazyGamesFlat(path.join(ROOT, 'release', 'crazygames-h5'), `crazygames-h5-${pkg.version}.zip`);
   if (target === 'all') {
     return ['wechat', 'douyin', 'xiaohongshu', 'taptap', 'h5', 'crazygames'].map(t => buildTarget(t));
   }

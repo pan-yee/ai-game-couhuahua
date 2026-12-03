@@ -1,25 +1,26 @@
 # 《梁山花牌局 · 陕西四十八张传统花花牌》全平台发布与商店资料手册 (`v1.3.0`)
 
 > 参照《喵塔叠叠乐》多平台发布体系构建，全面接入 OhMyGame Studio 画布、`game_use` 确定性试玩桥接与 Google AI Studio 原生视听模型 (`Lyria 3.5` + `Gemini 3.8 Flash TTS` + `Gemini Omni 1.2 Flash`)  
-> 在线试玩：**[GitHub Pages](https://pan-yee.github.io/ai-game-couhuahua/)** · **[Netlify](https://couhuahua-panyee.netlify.app/)** · **[Cloudflare Pages](https://ai-game-couhuahua.pages.dev/)**  
+> 在线试玩：**[Game Jolt](https://gamejolt.com/games/liangshan-huahuapai/1125204)** · **[GitHub Pages](https://pan-yee.github.io/ai-game-couhuahua/)** · **[Netlify](https://couhuahua-panyee.netlify.app/)** · **[Cloudflare Pages](https://ai-game-couhuahua.pages.dev/)**  
 > 仓库与发布包：**[GitHub Repository](https://github.com/pan-yee/ai-game-couhuahua)** · **[GitHub Release v1.3.0](https://github.com/pan-yee/ai-game-couhuahua/releases/tag/v1.3.0)**  
 > 配套宣发文档：**[海内外一键推广文案包](SOCIAL_PROMO_KIT.md)** · **[10 天全平台内容日历](TEN_POST_CONTENT_CALENDAR.md)** · **[版本日志](../CHANGELOG.md)**
 
 ---
 
-## 1. 全平台发布总览（9 端矩阵）
+## 1. 全平台发布总览（10 端矩阵，与《喵塔叠叠乐》完全对齐）
 
-| 平台 | 产物 / 标识 | 体积 | 当前状态 | 交付/上架方式 |
+| 平台 | 产物 / 标识 | 体积 | 当前状态 | 交付/上架链接与说明 |
 | :--- | :--- | :--- | :--- | :--- |
-| **GitHub Pages** | `origin/main` + `og-cover.jpg` + `assets/audio/` | 3.2 MB | **已上线（HTTP 200）** | https://pan-yee.github.io/ai-game-couhuahua/ （已配 OpenGraph/SEO 与仓库 Topics） |
-| **Netlify** | `couhuahua-panyee` | 3.2 MB | **已上线（HTTP 200）** | https://couhuahua-panyee.netlify.app/ （公开免登录） |
-| **Cloudflare Pages** | `ai-game-couhuahua` | 3.2 MB | **已上线（HTTP 200）** | https://ai-game-couhuahua.pages.dev/ （边缘缓存 + 双源容灾） |
-| **微信小游戏** | `minigame/` (`WechatAdapter`) | **3.18 MB / 4 MB** | **打包验证通过（含升级特效 + Lyria 3.5 古乐 + Gemini 3.8 TTS 6 段语音）** | 微信开发者工具导入 `minigame/` 或填写真实 `appid` 后执行 `npm run upload:wechat` |
-| **抖音小游戏** | `douyin-minigame/` (`DouyinAdapter`) | **3.18 MB / 4 MB** | **打包验证通过（含升级特效 + Lyria 3.5 古乐 + Gemini 3.8 TTS 6 段语音）** | 字节开发者工具导入 `douyin-minigame/`，已集成侧边栏复访与录屏接口 |
-| **小红书小游戏** | `dist/xiaohongshu/` (`XiaohongshuAdapter`) | **3.17 MB / 4 MB** | **打包验证通过（含升级特效 + Lyria 3.5 古乐 + Gemini 3.8 TTS 6 段语音）** | 执行 `npm run build:xiaohongshu` / `npm run upload:xiaohongshu` |
-| **TapTap 小游戏** | `release/taptap-h5-1.3.0.zip` (`TapTapAdapter`) | **3.35 MB** | **标准 H5 ZIP 包已生成（同步挂 GitHub Release v1.3.0）** | 登录 TapTap 开发者中心上传 `taptap-h5-1.3.0.zip` + `trailer.mp4` + `gameplay_demo.mp4`，竖屏 `450×800` |
-| **itch.io / Game Jolt** | `release/liangshan-huahuapai-h5-1.3.0.zip` | **3.35 MB** | **海外免软著 H5 ZIP 与商店图/视频包已就绪** | 上传 ZIP（勾选 `Play in browser`，Viewport `450×800`）+ `release/promo/itch-cover.jpg` |
-| **CrazyGames / Poki** | `release/liangshan-huahuapai-h5-1.3.0.zip` | **3.35 MB** | **零外链离线 H5 包、电影级宣传片、实机视频与封面已就绪** | 上传 ZIP + `release/promo/og-cover.jpg`、`trailer.mp4`、`gameplay_demo.mp4` 与 5 张实机截图 |
+| **Game Jolt** | `liangshan-huahuapai` (`1125204`) | **3.35 MB** | **已公开发布上线（免软著 HTML5 直玩）** | https://gamejolt.com/games/liangshan-huahuapai/1125204 （`v1.3.0` `450×800` 竖屏 + All Ages + 封面与 4 截图） |
+| **TapTap 小游戏** | AppID: `1124735` (`开发版本 687316`) | **3.35 MB** | **`智能预审 0 风险通过` · 已提交审核（过审即发）** | 盼哥工作室 `V-20261203`（`512` 图标 + 纯净 `1920×1080` 宣传图 + 5 截图 + `taptap-h5-1.3.0.zip`，最低基础库 `2.4.0`） |
+| **GitHub Pages** | `origin/main` + `og-cover.jpg` + `assets/audio/` | **3.2 MB** | **已上线（HTTP 200）** | https://pan-yee.github.io/ai-game-couhuahua/ （已配 OpenGraph/SEO 与仓库 Topics） |
+| **Netlify** | `couhuahua-panyee` | **3.2 MB** | **已上线（HTTP 200）** | https://couhuahua-panyee.netlify.app/ （公开免登录） |
+| **Cloudflare Pages** | `ai-game-couhuahua` | **3.2 MB** | **已上线（HTTP 200）** | https://ai-game-couhuahua.pages.dev/ （边缘缓存 + 双源容灾） |
+| **itch.io** | `pan-yee/liangshan-huahuapai` (`5506455`) | **3.35 MB** | **草稿全项已保存 · 待点人机验证切 Public** | `https://itch.io/game/edit/5506455`（包体、封面、10 标签、中英简介与 `450×800` 竖屏均已存妥） |
+| **CrazyGames** | Draft `4721d531-96e8-4a9c-a38a-5333f34a4116` | **3.2 MB** | **53 个扁平 HTML5 文件已上传 & QA 预览 0 报错** | 本机浏览器点 `Go to QA -> Continue` 跨页传 `release/promo/cg-*.jpg` 三张封面后提交 |
+| **微信小游戏** | `minigame/` + `wechat-minigame-1.3.0.zip` | **3.18 MB / 4 MB** | **打包验证通过（含二级加固脚本 `fortify:wechat`）** | 微信开发者工具导入 `minigame/` 或填写真实 `appid` 后执行 `npm run upload:wechat` |
+| **抖音小游戏** | `douyin-minigame/` + `douyin-minigame-1.3.0.zip` | **3.18 MB / 4 MB** | **打包验证通过，待填 `tt...` AppID 上传** | 字节开发者工具导入 `douyin-minigame/`，已集成侧边栏复访与录屏接口 |
+| **小红书小游戏** | `dist/xiaohongshu/` + `xiaohongshu-minigame-1.3.0.zip` | **3.17 MB / 4 MB** | **打包验证通过，待配 `XHS_APPID` 上传** | 执行 `npm run build:xiaohongshu` / `npm run upload:xiaohongshu` |
 
 ---
 
