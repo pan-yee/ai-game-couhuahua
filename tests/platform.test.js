@@ -202,6 +202,96 @@ test('OhMyGame playtest bridge supports deterministic deck seeding and state sna
   assert.equal(snap.seats.length, 3);
 });
 
+test('TapTap Mini-Game native game.js boots under tap global API and patches Canvas 2D globalAlpha restore bug', async () => {
+  const vm = require('node:vm');
+  const tapDir = path.join(ROOT, 'release', 'taptap-h5');
+  const gameJsPath = path.join(tapDir, 'game.js');
+  assert.ok(fs.existsSync(gameJsPath), 'Missing release/taptap-h5/game.js');
+  assert.ok(fs.existsSync(path.join(tapDir, 'game.json')), 'Missing release/taptap-h5/game.json');
+  assert.ok(fs.existsSync(path.join(tapDir, 'manifest.json')), 'Missing release/taptap-h5/manifest.json');
+  assert.ok(directoryBytes(tapDir) < 4 * 1024 * 1024, 'TapTap package exceeds 4MB budget');
+
+  let gameStarted = false;
+  let capturedCtx = null;
+  const mockTap = createMockMiniGamePlatform('taptap');
+  mockTap.reportGameStart = () => { gameStarted = true; };
+  // Intentionally simulate TapTap real-device Canvas 2D bug: native restore() does NOT restore globalAlpha or globalCompositeOperation
+  mockTap.createCanvas = () => {
+    const buggyCtx = new Proxy({
+      globalAlpha: 1,
+      globalCompositeOperation: 'source-over',
+      save() {},
+      restore() { /* buggy native runtime forgets to restore alpha/composite */ },
+      scale() {}, translate() {}, rotate() {}, setTransform() {},
+      beginPath() {}, closePath() {}, moveTo() {}, lineTo() {}, arc() {}, arcTo() {}, rect() {},
+      fill() {}, stroke() {}, clip() {}, fillRect() {}, strokeRect() {}, fillText() {}, strokeText() {},
+      drawImage() {},
+      createLinearGradient: () => ({ addColorStop() {} }),
+      createRadialGradient: () => ({ addColorStop() {} }),
+      createPattern: () => ({})
+    }, { set(t, k, v) { t[k] = v; return true; } });
+    const cv = { width: 390, height: 844, getContext: () => buggyCtx };
+    return cv;
+  };
+
+  let ticks = 0;
+  const sandbox = {
+    tap: mockTap,
+    console,
+    setTimeout,
+    clearTimeout,
+    setImmediate,
+    Date,
+    Math,
+    Object,
+    Array,
+    Number,
+    String,
+    Boolean,
+    Set,
+    Map,
+    Promise,
+    JSON,
+    RegExp,
+    Error,
+    requestAnimationFrame: (cb) => {
+      if (ticks < 2) {
+        ticks++;
+        return setTimeout(() => cb(Date.now()), 5);
+      }
+      return 0;
+    },
+    cancelAnimationFrame: (id) => clearTimeout(id)
+  };
+  sandbox.globalThis = sandbox;
+  const code = fs.readFileSync(gameJsPath, 'utf8');
+  vm.runInNewContext(code, sandbox, { filename: 'taptap-game.js' });
+
+  const rt = sandbox.__LSHP_TAPTAP_RUNTIME__;
+  assert.ok(rt && rt.target === 'taptap', 'TapTap runtime did not mount TapTapAdapter');
+  capturedCtx = rt.canvas.getContext('2d');
+  // Verify patchCtx fixes TapTap real-device globalAlpha & globalCompositeOperation restore + ellipse polyfill
+  capturedCtx.globalAlpha = 1;
+  capturedCtx.globalCompositeOperation = 'source-over';
+  capturedCtx.save();
+  capturedCtx.globalAlpha = 0.25;
+  capturedCtx.globalCompositeOperation = 'multiply';
+  capturedCtx.restore();
+  assert.equal(capturedCtx.globalAlpha, 1, 'patchCtx failed to restore globalAlpha');
+  assert.equal(capturedCtx.globalCompositeOperation, 'source-over', 'patchCtx failed to restore globalCompositeOperation');
+  assert.equal(typeof capturedCtx.ellipse, 'function', 'patchCtx failed to polyfill ctx.ellipse');
+
+  await new Promise(r => setTimeout(r, 70));
+  assert.equal(rt.LSHP.ASSETS.loaded, true, 'TapTap assets failed to load');
+  assert.equal(gameStarted, true, 'TapTap runtime did not invoke reportGameStart()');
+  assert.ok(mockTap.events.some(ev => ev.e === 'launch' && ev.d.platform === 'taptap'));
+  rt.LSHP.sfx.startBgm();
+  rt.LSHP.sfx.playVoice('niuhu');
+  assert.ok(mockTap.events.some(ev => ev.e === 'audio_play' && ev.d.includes('bgm_teahouse.mp3')));
+  assert.ok(mockTap.events.some(ev => ev.e === 'audio_play' && ev.d.includes('vo_niuhu.mp3')));
+  rt.stop();
+});
+
 test('All 6 platform release ZIP bundles exist and are non-empty', () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const zips = [

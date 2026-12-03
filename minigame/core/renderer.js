@@ -31,6 +31,7 @@ _rootRenderer.LSHP = _rootRenderer.LSHP || {};
       ctx.shadowColor = style === 'GOLD_RED' ? 'rgba(255,180,68,0.52)' : 'rgba(0,0,0,0.45)';
       ctx.shadowBlur = style === 'GOLD_RED' && !disabled ? 14 : 6;
       ctx.drawImage(ASSETS.raw[imgKey], x, y, w, h);
+      ctx.globalAlpha = 1;
       ctx.restore();
       return;
     }
@@ -74,6 +75,7 @@ _rootRenderer.LSHP = _rootRenderer.LSHP || {};
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(label, x + w / 2, y + h / 2 + 0.5);
+    ctx.globalAlpha = 1;
     ctx.restore();
   }
 
@@ -175,6 +177,7 @@ _rootRenderer.LSHP = _rootRenderer.LSHP || {};
     ctx.beginPath();
     ctx.arc(cx, cy, 145, 0, Math.PI * 2);
     ctx.fill();
+    ctx.globalCompositeOperation = 'source-over';
     ctx.restore();
 
     // 2. 「开局切磋」朱砂描金按钮斜向呼吸流光（精准对齐原画坐标，柔滑无硬边）
@@ -382,6 +385,7 @@ _rootRenderer.LSHP = _rootRenderer.LSHP || {};
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(s.bubble, bx + bw / 2, by + 11);
+        ctx.globalAlpha = 1;
         ctx.restore();
       }
       ctx.restore();
@@ -979,6 +983,7 @@ _rootRenderer.LSHP = _rootRenderer.LSHP || {};
       ctx.restore();
     }
 
+    ctx.globalAlpha = 1;
     ctx.restore();
   }
 
@@ -995,6 +1000,7 @@ _rootRenderer.LSHP = _rootRenderer.LSHP || {};
       ctx.beginPath();
       ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
       ctx.stroke();
+      ctx.globalAlpha = 1;
       ctx.restore();
     });
 
@@ -1030,6 +1036,7 @@ _rootRenderer.LSHP = _rootRenderer.LSHP || {};
       ctx.beginPath();
       ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
       ctx.fill();
+      ctx.globalAlpha = 1;
       ctx.restore();
     });
 
@@ -1048,6 +1055,7 @@ _rootRenderer.LSHP = _rootRenderer.LSHP || {};
       ctx.textBaseline = 'middle';
       ctx.fillStyle = ft.col;
       ctx.fillText(ft.text, ft.x, ft.y - 1);
+      ctx.globalAlpha = 1;
       ctx.restore();
     });
 
@@ -1071,6 +1079,7 @@ _rootRenderer.LSHP = _rootRenderer.LSHP || {};
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(G.toast.text, W / 2, ty + 14.5);
+      ctx.globalAlpha = 1;
       ctx.restore();
     }
   }

@@ -172,6 +172,7 @@ _rootAssets.LSHP = _rootAssets.LSHP || {};
       ctx.globalCompositeOperation = 'multiply';
       // 人物/神兽木刻居中偏左，留出右上角给经典竖排牌名
       ctx.drawImage(woodcut, 8, 134, 78, 114);
+      ctx.globalCompositeOperation = 'source-over';
       ctx.restore();
     }
 
@@ -202,6 +203,7 @@ _rootAssets.LSHP = _rootAssets.LSHP || {};
       ctx.save();
       ctx.globalAlpha = 0.92;
       ctx.drawImage(ASSETS.raw.sealRedPeony, sx, sy, sealSz, sealSz);
+      ctx.globalAlpha = 1;
       ctx.restore();
       // 右上角细小“红花”或牌组标
       ctx.fillStyle = '#a92016';
@@ -313,12 +315,22 @@ _rootAssets.LSHP = _rootAssets.LSHP || {};
     const ctx = c.getContext('2d');
     ctx.scale(scale, scale);
 
+    function safePattern(img) {
+      try {
+        return typeof ctx.createPattern === 'function' ? ctx.createPattern(img, 'repeat') : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
     // 1. 外围紫檀木纹理底
     if (ASSETS.raw.woodGrain) {
-      const pat = ctx.createPattern(ASSETS.raw.woodGrain, 'repeat');
+      const pat = safePattern(ASSETS.raw.woodGrain);
       if (pat) {
         ctx.fillStyle = pat;
         ctx.fillRect(0, 0, W, H);
+      } else {
+        ctx.drawImage(ASSETS.raw.woodGrain, 0, 0, W, H);
       }
       ctx.fillStyle = 'rgba(18,9,5,0.48)';
       ctx.fillRect(0, 0, W, H);
@@ -342,10 +354,12 @@ _rootAssets.LSHP = _rootAssets.LSHP || {};
 
     if (ASSETS.raw.slatePatch) {
       ctx.globalAlpha = 0.28;
-      const sp = ctx.createPattern(ASSETS.raw.slatePatch, 'repeat');
+      const sp = safePattern(ASSETS.raw.slatePatch);
       if (sp) {
         ctx.fillStyle = sp;
         ctx.fillRect(pad, pad, W - pad * 2, H - pad * 2);
+      } else {
+        ctx.drawImage(ASSETS.raw.slatePatch, pad, pad, W - pad * 2, H - pad * 2);
       }
       ctx.globalAlpha = 1;
     }

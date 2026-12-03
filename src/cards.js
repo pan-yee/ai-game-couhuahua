@@ -131,7 +131,7 @@ _rootCards.LSHP = _rootCards.LSHP || {};
     let uid = 1;
     for (const def of CARD_DEFS) {
       for (let i = 0; i < def.count; i++) {
-        deck.push({ ...def, uid: `${def.id}_${uid++}` });
+        deck.push(Object.assign({}, def, { uid: `${def.id}_${uid++}` }));
       }
     }
     for (let i = deck.length - 1; i > 0; i--) {

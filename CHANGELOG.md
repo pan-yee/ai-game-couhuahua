@@ -2,6 +2,14 @@
 
 所有面向玩家与多平台发行的重要变更均记录于此（版本号与 `package.json` 及 `minigame/analytics.js` 严格同步）。
 
+## [1.3.1] - 2026-12-03
+
+- **TapTap 原生小游戏运行包与商店全套合规素材升级**：
+  - `scripts/build-platform.js` 新增 TapTap 原生小游戏自包含入口 `game.js`（参照《喵塔叠叠乐》内置 `tap` 全局 API 桥接、`patchCtx()` 修复真机 Canvas 2D `globalAlpha`/`globalCompositeOperation` 还原与 `ellipse` 兼容、ES2017 Polyfill 及 `reportGameStart()` 上报），并同步保留 `game.json`、`manifest.json` 与 Web H5 兼容入口 `index.html`，整包 `3.39 MB` 严格 `< 4.00 MB`。
+  - `src/assets.js` / `src/renderer.js` 补全 `createPattern` 真机容错与全链路 `globalAlpha`/`globalCompositeOperation` 显式复位，`tests/platform.test.js` 新增 TapTap 原生 VM 真机缺陷模拟测试（8/8 全部通过）。
+  - 重绘单幅完整统一构图 16:9 主视觉宣传图 `release/promo/taptap-banner-1920x1080.jpg`（仅含「梁山花牌局」书法主标，彻底消除拼图边框）、新增 16:9 横屏宣传片 `release/promo/taptap-promo-16x9.mp4`（18.5s）与纯实机录屏 `release/promo/taptap-gameplay-raw.mp4`（21.4s）。
+  - 新增官方隐私政策页面 `privacy.html` 及 TapTap 小游戏 ICP 核准说明文档 `release/taptap-icp/梁山花牌局-游戏内容介绍说明.docx`。
+
 ## [1.3.0] - 2026-12-03
 
 - **全平台 9 端正式发包与《喵塔叠叠乐》同级工程化补全**：

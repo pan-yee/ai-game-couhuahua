@@ -1,12 +1,12 @@
 'use strict';
 
-const VERSION = '1.3.0';
+const VERSION = '1.3.1';
 
 function createAnalytics(platform, target = 'wechat') {
   return {
     version: VERSION,
     send(eventName, payload = {}) {
-      const data = { version: VERSION, platform: target, ...payload };
+      const data = Object.assign({ version: VERSION, platform: target }, payload || {});
       try {
         if (platform && typeof platform.reportEvent === 'function') {
           platform.reportEvent(eventName, data);

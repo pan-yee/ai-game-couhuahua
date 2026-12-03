@@ -20,6 +20,9 @@ function createRuntime(platform, frames) {
   } else if (target === 'xiaohongshu') {
     const { createXiaohongshuAdapter } = require('./platform/XiaohongshuAdapter');
     platformManager.setAdapter(createXiaohongshuAdapter(platform));
+  } else if (target === 'taptap') {
+    const { createTapTapAdapter } = require('./platform/TapTapAdapter');
+    platformManager.setAdapter(createTapTapAdapter(platform));
   } else {
     const { createWechatAdapter } = require('./platform/WechatAdapter');
     platformManager.setAdapter(createWechatAdapter(platform));
@@ -63,9 +66,9 @@ function createRuntime(platform, frames) {
         : (typeof platform.getSystemInfoSync === 'function' ? platform.getSystemInfoSync() : info);
     } catch (_) {}
 
-    const vw = info.windowWidth || 390;
-    const vh = info.windowHeight || 844;
-    const dpr = Math.min(info.pixelRatio || 2, 2.5);
+    const vw = (info && (info.windowWidth || info.screenWidth)) || 390;
+    const vh = (info && (info.windowHeight || info.screenHeight)) || 844;
+    const dpr = Math.min((info && info.pixelRatio) || 2, 2.5);
     canvas.width = Math.round(vw * dpr);
     canvas.height = Math.round(vh * dpr);
 
@@ -215,6 +218,7 @@ function createRuntime(platform, frames) {
     ? frames.cancel
     : (id => { if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(id); else clearTimeout(id); });
 
+  let gameStartReported = false;
   function loop(ts) {
     if (!running) return;
     const now = typeof ts === 'number' ? ts : env.now();
@@ -224,6 +228,8 @@ function createRuntime(platform, frames) {
     LSHP.updateEngine(dt);
 
     ctx.save();
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = '#140a05';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -231,7 +237,18 @@ function createRuntime(platform, frames) {
     ctx.translate(view.offX * view.dpr, view.offY * view.dpr);
     ctx.scale(view.scale * view.dpr, view.scale * view.dpr);
     LSHP.renderFrame(ctx, now);
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
     ctx.restore();
+
+    if (!gameStartReported) {
+      gameStartReported = true;
+      try {
+        if (platform && typeof platform.reportGameStart === 'function') {
+          platform.reportGameStart();
+        }
+      } catch (_) {}
+    }
 
     rafId = reqFrame(loop);
   }

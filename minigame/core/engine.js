@@ -22,11 +22,11 @@ _rootEngine.LSHP = _rootEngine.LSHP || {};
     fastAi: false
   };
 
-  let stats = { ...defaultStats };
+  let stats = Object.assign({}, defaultStats);
   try {
     const saved = LSHP.env ? LSHP.env.getStorage(STATS_KEY) : JSON.parse(localStorage.getItem(STATS_KEY) || 'null');
     if (saved && typeof saved.games === 'number') {
-      stats = { ...defaultStats, ...saved };
+      stats = Object.assign({}, defaultStats, saved);
     }
   } catch (_) {}
 
