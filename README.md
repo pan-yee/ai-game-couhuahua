@@ -17,14 +17,14 @@
   - **Lyria 3.5 古风茶馆循环配乐**：45 秒无缝循环古筝、琵琶、竹笛原声（另附 176 秒未剪辑原声母带于 Release），支持语音播报自动闪避与切后台自动暂停；
   - **Gemini 3.8 Flash TTS 6 段水浒好汉中文配音**：`Fenrir / Orus / Charon` 三声线演绎叫掀坐庄、掀牌吃墩、正宗摆阵克毛驴、牛虎双煞、绝杀抠底与稳守底牌，支持「设置」中独立开关与试听，全端（Web 与微信/抖音/小红书小游戏）统一兼容。
 - **绿色合规奖励体系**：采用「荣誉竹筹 + 忠义星章」本地存档，无筹码与涉赌元素。
-- **OhMyGame Studio 资产画布与 Gemini Omni 1.2 Flash 电影级预告片**：完整接入 `canvas/` 设计与资产画布（通过 `canvas_check` 校验），并附由 **Gemini Omni 1.2 Flash** 驱动原画生成的 12 秒 9:16 电影级宣传片 [release/promo/trailer.mp4](release/promo/trailer.mp4)（武松摔牌、金焰猛虎跃出、水墨牌匾收尾）。
+- **OhMyGame Studio 资产画布、电影级预告片与真机实录（v1.3.0）**：完整接入 `canvas/` 设计与资产画布（通过 `canvas_check` 校验）与 `window.__OHMYGAME_PLAYTEST__` 固定种子回归桥接；附 **Gemini Omni 1.2 Flash** 12 秒 9:16 电影级预告片 [release/promo/trailer.mp4](release/promo/trailer.mp4) 与 **OhMyGame `game_use`** 23.4 秒真机实录演示视频 [release/promo/gameplay_demo.mp4](release/promo/gameplay_demo.mp4)。
 
 ## 在线试玩
 
 - **GitHub Pages**：https://pan-yee.github.io/ai-game-couhuahua/
 - **Netlify**：https://couhuahua-panyee.netlify.app/
 - **Cloudflare Pages**：https://ai-game-couhuahua.pages.dev/
-- **发布包、原声母带与 9:16 电影级预告片下载（TapTap / itch.io / Game Jolt / CrazyGames）**：[GitHub Release v1.2.0](https://github.com/pan-yee/ai-game-couhuahua/releases/tag/v1.2.0)
+- **全平台发布包、原声母带、电影预告片与实机演示下载（TapTap / itch.io / Game Jolt / CrazyGames）**：[GitHub Release v1.3.0](https://github.com/pan-yee/ai-game-couhuahua/releases/tag/v1.3.0)
 
 ## 全平台构建与测试（参照《喵塔叠叠乐》多平台架构）
 
