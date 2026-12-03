@@ -7,7 +7,7 @@
 
 ---
 
-## 1. 全平台发布总览（10 端矩阵，与《喵塔叠叠乐》完全对齐）
+## 1. 全平台发布总览（11 端矩阵，与《喵塔叠叠乐》完全对齐）
 
 | 平台 | 产物 / 标识 | 体积 | 当前状态 | 交付/上架链接与说明 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -16,8 +16,9 @@
 | **GitHub Pages** | `origin/main` + `og-cover.jpg` + `assets/audio/` | **3.2 MB** | **已上线（HTTP 200）** | https://pan-yee.github.io/ai-game-couhuahua/ （已配 OpenGraph/SEO 与仓库 Topics） |
 | **Netlify** | `couhuahua-panyee` | **3.2 MB** | **已上线（HTTP 200）** | https://couhuahua-panyee.netlify.app/ （公开免登录） |
 | **Cloudflare Pages** | `ai-game-couhuahua` | **3.2 MB** | **已上线（HTTP 200）** | https://ai-game-couhuahua.pages.dev/ （边缘缓存 + 双源容灾） |
-| **itch.io** | `pan-yee/liangshan-huahuapai` (`5506455`) | **3.35 MB** | **草稿全项已保存 · 待点人机验证切 Public** | `https://itch.io/game/edit/5506455`（包体、封面、10 标签、中英简介与 `450×800` 竖屏均已存妥） |
-| **CrazyGames** | Draft `4721d531-96e8-4a9c-a38a-5333f34a4116` | **3.2 MB** | **53 个扁平 HTML5 文件已上传 & QA 预览 0 报错** | 本机浏览器点 `Go to QA -> Continue` 跨页传 `release/promo/cg-*.jpg` 三张封面后提交 |
+| **itch.io** | `pan-yee/liangshan-huahuapai` (`5506455`) | **3.35 MB** | **全 5 截图 + AI 声明 + 包体已保存 · 待点人机验证切 Public** | `https://itch.io/game/edit/5506455`（已全部保存，只需完成人机校验点 `Public -> Save`） |
+| **CrazyGames** | Draft `4721d531-96e8-4a9c-a38a-5333f34a4116` | **3.2 MB** | **53 个扁平 HTML5 文件已上传 & QA 预览 0 报错** | 本机 Chrome/Edge 点 `Go to QA -> Continue` 跨页传 `release/promo/cg-*.jpg` 三张封面后提交 |
+| **Poki for Developers** | `developers.poki.com/guide/share` | **3.2 MB** | **游戏信息 + 3 张实机图已预填 · 待补姓名/邮箱提交** | 指向 `https://pan-yee.github.io/ai-game-couhuahua/` 与 Game Jolt 链接 |
 | **微信小游戏** | `minigame/` + `wechat-minigame-1.3.0.zip` | **3.18 MB / 4 MB** | **打包验证通过（含二级加固脚本 `fortify:wechat`）** | 微信开发者工具导入 `minigame/` 或填写真实 `appid` 后执行 `npm run upload:wechat` |
 | **抖音小游戏** | `douyin-minigame/` + `douyin-minigame-1.3.0.zip` | **3.18 MB / 4 MB** | **打包验证通过，待填 `tt...` AppID 上传** | 字节开发者工具导入 `douyin-minigame/`，已集成侧边栏复访与录屏接口 |
 | **小红书小游戏** | `dist/xiaohongshu/` + `xiaohongshu-minigame-1.3.0.zip` | **3.17 MB / 4 MB** | **打包验证通过，待配 `XHS_APPID` 上传** | 执行 `npm run build:xiaohongshu` / `npm run upload:xiaohongshu` |
