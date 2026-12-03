@@ -2,7 +2,8 @@
 // 严格 48 张陕西传统花花牌真牌库 (4种双张稀缺强牌=8 + 10种四张常驻牌=40)
 // 15 × 3 + 3 底牌 = 48 张
 // =========================================================================
-window.LSHP = window.LSHP || {};
+const _rootCards = typeof globalThis !== 'undefined' ? globalThis : (typeof GameGlobal !== 'undefined' ? GameGlobal : window);
+_rootCards.LSHP = _rootCards.LSHP || {};
 
 (function (LSHP) {
   'use strict';
@@ -121,4 +122,4 @@ window.LSHP = window.LSHP || {};
   LSHP.DEF_MAP = DEF_MAP;
   LSHP.TOTAL_DECK_COUNT = TOTAL_DECK_COUNT;
   LSHP.createShuffledDeck = createShuffledDeck;
-})(window.LSHP);
+})(_rootCards.LSHP);

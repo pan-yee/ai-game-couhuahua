@@ -1,0 +1,43 @@
+{
+  "watermark": {
+    "name": "代码水印",
+    "files": [
+      "game.js",
+      "runtime.js",
+      "analytics.js",
+      "core/env.js",
+      "core/cards.js",
+      "core/rules.js",
+      "core/audio.js",
+      "core/assets.js",
+      "core/engine.js",
+      "core/renderer.js",
+      "platform/PlatformManager.js",
+      "platform/WechatAdapter.js",
+      "openDataContext/index.js"
+    ]
+  },
+  "obfuscation": {
+    "name": "代码混淆",
+    "tasks": [
+      {
+        "level": 2,
+        "files": [
+          "game.js",
+          "runtime.js",
+          "analytics.js",
+          "core/env.js",
+          "core/cards.js",
+          "core/rules.js",
+          "core/audio.js",
+          "core/assets.js",
+          "core/engine.js",
+          "core/renderer.js",
+          "platform/PlatformManager.js",
+          "platform/WechatAdapter.js",
+          "openDataContext/index.js"
+        ]
+      }
+    ]
+  }
+}

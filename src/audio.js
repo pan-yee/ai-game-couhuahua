@@ -1,7 +1,8 @@
 // =========================================================================
 // Web Audio API 纯代码国风音效引擎（骨牌落案、翻牌拂风、战鼓虎啸、古筝五声、胜局锣鼓）
 // =========================================================================
-window.LSHP = window.LSHP || {};
+const _rootAudio = typeof globalThis !== 'undefined' ? globalThis : (typeof GameGlobal !== 'undefined' ? GameGlobal : window);
+_rootAudio.LSHP = _rootAudio.LSHP || {};
 
 (function (LSHP) {
   'use strict';
@@ -14,11 +15,15 @@ window.LSHP = window.LSHP || {};
 
     init() {
       if (!this.ctx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (AC) this.ctx = new AC();
+        if (LSHP.env && typeof LSHP.env.createAudioContext === 'function') {
+          this.ctx = LSHP.env.createAudioContext();
+        } else {
+          const AC = _rootAudio.AudioContext || _rootAudio.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
       }
-      if (this.ctx && this.ctx.state === 'suspended') {
-        this.ctx.resume().catch(() => {});
+      if (this.ctx && this.ctx.state === 'suspended' && typeof this.ctx.resume === 'function') {
+        try { this.ctx.resume(); } catch (_) {}
       }
     }
 
@@ -220,4 +225,4 @@ window.LSHP = window.LSHP || {};
   }
 
   LSHP.sfx = new SoundEngine();
-})(window.LSHP);
+})(_rootAudio.LSHP);

@@ -1,7 +1,8 @@
 // =========================================================================
 // 游戏状态机、五阶段完整对局引擎 & 丝滑卡牌飞行/3D翻转/暴击粒子动效系统
 // =========================================================================
-window.LSHP = window.LSHP || {};
+const _rootEngine = typeof globalThis !== 'undefined' ? globalThis : (typeof GameGlobal !== 'undefined' ? GameGlobal : window);
+_rootEngine.LSHP = _rootEngine.LSHP || {};
 
 (function (LSHP) {
   'use strict';
@@ -23,14 +24,27 @@ window.LSHP = window.LSHP || {};
 
   let stats = { ...defaultStats };
   try {
-    const saved = JSON.parse(localStorage.getItem(STATS_KEY) || 'null');
+    const saved = LSHP.env ? LSHP.env.getStorage(STATS_KEY) : JSON.parse(localStorage.getItem(STATS_KEY) || 'null');
     if (saved && typeof saved.games === 'number') {
       stats = { ...defaultStats, ...saved };
     }
   } catch (_) {}
 
   function saveStats() {
-    try { localStorage.setItem(STATS_KEY, JSON.stringify(stats)); } catch (_) {}
+    try {
+      if (LSHP.env) LSHP.env.setStorage(STATS_KEY, stats);
+      else localStorage.setItem(STATS_KEY, JSON.stringify(stats));
+    } catch (_) {}
+  }
+
+  function reloadStats() {
+    try {
+      const saved = LSHP.env ? LSHP.env.getStorage(STATS_KEY) : null;
+      if (saved && typeof saved.games === 'number') {
+        Object.assign(stats, defaultStats, saved);
+        syncPlayerHero();
+      }
+    } catch (_) {}
   }
 
   const G = {
@@ -135,6 +149,7 @@ window.LSHP = window.LSHP || {};
     G.tigerVfx = { active: true, t: 0, title, sub, useBannerImg };
     G.shake = 13;
     LSHP.sfx.playTigerCombo();
+    if (LSHP.env) LSHP.env.vibrate(true);
     spawnShockwave(W / 2, H * 0.35, '#ffcf5c', 180);
     spawnShockwave(W / 2, H * 0.35, '#cf2a1c', 130);
     spawnPetals(W / 2, H * 0.35, 38);
@@ -402,7 +417,8 @@ window.LSHP = window.LSHP || {};
 
     if (!isFaceDown && pat) {
       G.currentBest = { seat: seatIdx, pat, cards };
-      G.tablePlays[seatIdx] = { cards, faceDown: false, label: specialCounter || pat.shortLabel, arrivalT: performance.now() + 210 };
+      const nowMs = LSHP.env ? LSHP.env.now() : Date.now();
+      G.tablePlays[seatIdx] = { cards, faceDown: false, label: specialCounter || pat.shortLabel, arrivalT: nowMs + 210 };
 
       // 角色个性化台词气泡
       if (specialCounter === '摆阵克毛驴') {
@@ -418,6 +434,7 @@ window.LSHP = window.LSHP || {};
       }
 
       LSHP.sfx.playCardSlap(pat.vfx || G.actedCount > 0);
+      if (LSHP.env) LSHP.env.vibrate(pat.vfx);
       spawnShockwave(sc.x, sc.y, pat.vfx ? '#ffd15e' : '#d8a556', pat.vfx ? 96 : 64);
 
       const shouldTigerVfx =
@@ -440,7 +457,8 @@ window.LSHP = window.LSHP || {};
         triggerTigerVfx(vfxTitle, vfxSub, useOfficialBanner);
       }
     } else {
-      G.tablePlays[seatIdx] = { cards, faceDown: true, label: `暗扣 ×${cards.length}`, arrivalT: performance.now() + 210 };
+      const nowMs = LSHP.env ? LSHP.env.now() : Date.now();
+      G.tablePlays[seatIdx] = { cards, faceDown: true, label: `暗扣 ×${cards.length}`, arrivalT: nowMs + 210 };
       if (seatIdx === 2) setBubble(2, `暗扣${cards.length}张，暂避锋芒`);
       else if (seatIdx === 1) setBubble(1, `暗扣${cards.length}张，待机而动`);
       else setBubble(0, `暗扣 ${cards.length} 张`);
@@ -565,6 +583,13 @@ window.LSHP = window.LSHP || {};
     };
     G.scrollUnfurl = 0;
     G.screen = 'SETTLE';
+    if (LSHP.env) {
+      LSHP.env.reportEvent('match_complete', {
+        tricks: playerTricks,
+        won: playerWon ? 1 : 0,
+        koudi: isKouDi && lastTrickWinner === 0 ? 1 : 0
+      });
+    }
     if (isKouDi && lastTrickWinner === 0) {
       triggerTigerVfx('绝杀抠底', `末墩奇袭 · 狂揽 +${bottomBonus} 底牌墩！`, false);
     }
@@ -746,6 +771,7 @@ window.LSHP = window.LSHP || {};
   LSHP.G = G;
   LSHP.stats = stats;
   LSHP.saveStats = saveStats;
+  LSHP.reloadStats = reloadStats;
   LSHP.syncPlayerHero = syncPlayerHero;
   LSHP.showToast = showToast;
   LSHP.triggerTigerVfx = triggerTigerVfx;
@@ -759,4 +785,4 @@ window.LSHP = window.LSHP || {};
   LSHP.selectComboCards = selectComboCards;
   LSHP.updateEngine = updateEngine;
   LSHP.getSeatSlotCenter = getSeatSlotCenter;
-})(window.LSHP);
+})(_rootEngine.LSHP);

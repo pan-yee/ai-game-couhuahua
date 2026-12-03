@@ -1,7 +1,8 @@
 // =========================================================================
 // 素材加载与高精度离屏烘焙器（复用对话中的 5 张原画提取素材 + 14张木刻牌面）
 // =========================================================================
-window.LSHP = window.LSHP || {};
+const _rootAssets = typeof globalThis !== 'undefined' ? globalThis : (typeof GameGlobal !== 'undefined' ? GameGlobal : window);
+_rootAssets.LSHP = _rootAssets.LSHP || {};
 
 (function (LSHP) {
   'use strict';
@@ -97,7 +98,7 @@ window.LSHP = window.LSHP || {};
   function bakeSingleCard(def, dpr) {
     const w = 108, h = 336; // 高清基准尺寸 (1 : 3.11 关中窄长条真比例)
     const scale = Math.min(dpr, 2);
-    const c = document.createElement('canvas');
+    const c = LSHP.env ? LSHP.env.createCanvas() : document.createElement('canvas');
     c.width = Math.round(w * scale);
     c.height = Math.round(h * scale);
     const ctx = c.getContext('2d');
@@ -246,7 +247,7 @@ window.LSHP = window.LSHP || {};
   function bakeCardBack(dpr) {
     const w = 108, h = 336;
     const scale = Math.min(dpr, 2);
-    const c = document.createElement('canvas');
+    const c = LSHP.env ? LSHP.env.createCanvas() : document.createElement('canvas');
     c.width = Math.round(w * scale);
     c.height = Math.round(h * scale);
     const ctx = c.getContext('2d');
@@ -306,7 +307,7 @@ window.LSHP = window.LSHP || {};
   // 离屏烘焙牌桌背景（融合图 2 深木案边 + 墨青暗花锦缎牌桌 + 描金角花）
   function bakeTableBg(W, H, dpr) {
     const scale = Math.min(dpr, 2);
-    const c = document.createElement('canvas');
+    const c = LSHP.env ? LSHP.env.createCanvas() : document.createElement('canvas');
     c.width = Math.round(W * scale);
     c.height = Math.round(H * scale);
     const ctx = c.getContext('2d');
@@ -407,7 +408,7 @@ window.LSHP = window.LSHP || {};
       };
 
       entries.forEach(([key, src]) => {
-        const img = new Image();
+        const img = LSHP.env ? LSHP.env.createImage() : new Image();
         img.onload = () => {
           ASSETS.raw[key] = img;
           finishOne();
@@ -417,7 +418,7 @@ window.LSHP = window.LSHP || {};
           ASSETS.raw[key] = null;
           finishOne();
         };
-        img.src = src;
+        img.src = LSHP.env ? LSHP.env.resolveAsset(src) : src;
       });
     });
   }
@@ -434,4 +435,4 @@ window.LSHP = window.LSHP || {};
   LSHP.roundRectPath = roundRectPath;
   LSHP.loadAllAssets = loadAllAssets;
   LSHP.rebuildBakedAssets = rebuildBakedAssets;
-})(window.LSHP);
+})(_rootAssets.LSHP);

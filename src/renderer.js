@@ -1,7 +1,8 @@
 // =========================================================================
 // 高精五画面 Canvas 2D 渲染器（复用 5 张原画提取素材 + 3D 翻牌 + 金虎暴击 + 锦缎卷轴）
 // =========================================================================
-window.LSHP = window.LSHP || {};
+const _rootRenderer = typeof globalThis !== 'undefined' ? globalThis : (typeof GameGlobal !== 'undefined' ? GameGlobal : window);
+_rootRenderer.LSHP = _rootRenderer.LSHP || {};
 
 (function (LSHP) {
   'use strict';
@@ -1239,4 +1240,4 @@ window.LSHP = window.LSHP || {};
 
   LSHP.renderFrame = renderFrame;
   LSHP.setInspectedCard = setInspectedCard;
-})(window.LSHP);
+})(_rootRenderer.LSHP);

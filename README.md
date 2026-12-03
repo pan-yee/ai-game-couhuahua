@@ -20,8 +20,11 @@
 - **GitHub Pages**：https://pan-yee.github.io/ai-game-couhuahua/
 - **Netlify**：https://couhuahua-panyee.netlify.app/
 - **Cloudflare Pages**：https://ai-game-couhuahua.pages.dev/
+- **发布包下载（TapTap / itch.io / Game Jolt / CrazyGames）**：[GitHub Release v1.0.0](https://github.com/pan-yee/ai-game-couhuahua/releases/tag/v1.0.0)
 
-## 本地运行与部署
+## 全平台构建与测试（参照《喵塔叠叠乐》多平台架构）
 
-- **本地试玩**：直接用浏览器打开 `index.html`，或在项目根目录运行任意静态服务（如 `python -m http.server 8080`）访问 `http://localhost:8080`。
-- **资源说明**：`assets/raw/` 保存了 5 张原始概念效果图与 8 将木刻原图，`assets/extracted/` 为运行时实际加载的精修素材。
+- **本地试玩**：`npm start`（访问 `http://127.0.0.1:4173`）或直接双击 `index.html`
+- **一键构建全端包体**（微信 `minigame/`、抖音 `douyin-minigame/`、小红书 `dist/xiaohongshu/`、TapTap ZIP、海外 H5 ZIP）：`npm run build:all`
+- **自动化验证与 4MB 主包体积校验**：`npm test`
+- **完整多平台发布与商店文案手册**：见 [docs/RELEASE_AND_PROMOTION.md](docs/RELEASE_AND_PROMOTION.md)（商店图标、封面与 5 张实机截图见 `release/promo/`）

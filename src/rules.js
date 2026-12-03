@@ -1,7 +1,8 @@
 // =========================================================================
 // 陕西四十八张花花牌 · 牌型识别、克制结算、手牌角标与双人格 AI 决策引擎
 // =========================================================================
-window.LSHP = window.LSHP || {};
+const _rootRules = typeof globalThis !== 'undefined' ? globalThis : (typeof GameGlobal !== 'undefined' ? GameGlobal : window);
+_rootRules.LSHP = _rootRules.LSHP || {};
 
 (function (LSHP) {
   'use strict';
@@ -368,4 +369,4 @@ window.LSHP = window.LSHP || {};
   LSHP.decideAiMove = decideAiMove;
   LSHP.getPlayableHintUids = getPlayableHintUids;
   LSHP.sortHand = sortHand;
-})(window.LSHP);
+})(_rootRules.LSHP);

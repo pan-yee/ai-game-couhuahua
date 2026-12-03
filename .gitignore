@@ -1,6 +1,12 @@
-# Deploy & OS caches
+# Build & deploy caches
 .netlify/
 .wrangler/
 node_modules/
+dist/
+release/taptap-h5/
+release/web-h5/
+release/*.zip
+*.key
+*.pem
 .DS_Store
 Thumbs.db
