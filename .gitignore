@@ -3,6 +3,7 @@
 .wrangler/
 node_modules/
 dist/
+out/
 release/taptap-h5/
 release/web-h5/
 release/*.zip

@@ -175,6 +175,33 @@ test('studio audio assets (BGM + 6 hero voiceovers) and 9:16 promo trailer are b
   assert.ok(fs.existsSync(trailer) && fs.statSync(trailer).size > 500_000, `Missing or small trailer: ${trailer}`);
 });
 
+test('OhMyGame playtest bridge supports deterministic deck seeding and state snapshots', () => {
+  delete globalThis.LSHP;
+  delete globalThis.__OHMYGAME_PLAYTEST__;
+  const srcDir = path.join(ROOT, 'src');
+  Object.keys(require.cache).forEach(k => {
+    if (k.startsWith(srcDir)) delete require.cache[k];
+  });
+  require(path.join(srcDir, 'env.js'));
+  require(path.join(srcDir, 'cards.js'));
+  require(path.join(srcDir, 'rules.js'));
+  require(path.join(srcDir, 'audio.js'));
+  require(path.join(srcDir, 'engine.js'));
+
+  const bridge = globalThis.__OHMYGAME_PLAYTEST__;
+  assert.ok(bridge && typeof bridge.setSeed === 'function' && typeof bridge.snapshot === 'function');
+  bridge.setSeed(2026048);
+  const d1 = globalThis.LSHP.createShuffledDeck().map(c => c.id);
+  bridge.setSeed(2026048);
+  const d2 = globalThis.LSHP.createShuffledDeck().map(c => c.id);
+  assert.deepEqual(d1, d2);
+  bridge.setSeed(null);
+
+  const snap = bridge.snapshot();
+  assert.equal(snap.deckTotal, 48);
+  assert.equal(snap.seats.length, 3);
+});
+
 test('TapTap and Web H5 release ZIP bundles exist and are non-empty', () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   for (const z of [`taptap-h5-${pkg.version}.zip`, `liangshan-huahuapai-h5-${pkg.version}.zip`]) {

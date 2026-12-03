@@ -794,4 +794,42 @@ _rootEngine.LSHP = _rootEngine.LSHP || {};
   LSHP.selectComboCards = selectComboCards;
   LSHP.updateEngine = updateEngine;
   LSHP.getSeatSlotCenter = getSeatSlotCenter;
+
+  // OhMyGame Studio game_use 确定性试玩桥接 (__OHMYGAME_PLAYTEST__)
+  _rootEngine.__OHMYGAME_PLAYTEST__ = {
+    setSeed(seed) {
+      if (typeof LSHP.setDeckSeed === 'function') LSHP.setDeckSeed(seed);
+    },
+    reset() {
+      G.modal = null;
+      startNewMatch();
+    },
+    step(ms = 16) {
+      updateEngine(Number(ms) || 16);
+    },
+    snapshot() {
+      return {
+        screen: G.screen,
+        phase: G.phase,
+        modal: G.modal,
+        deckTotal: G.deckTotal,
+        trickNum: G.trickNum,
+        wonTricksTotal: G.wonTricksTotal,
+        dealerSeat: G.dealerSeat,
+        turnSeat: G.turnSeat,
+        bottomMult: G.bottomMult,
+        seats: G.seats.map(s => ({
+          idx: s.idx,
+          name: s.name,
+          handCount: s.hand.length,
+          tricks: s.tricks
+        })),
+        settlement: G.settlement ? {
+          isKouDi: G.settlement.isKouDi,
+          playerTitle: G.settlement.playerTitle,
+          playerWon: G.settlement.playerWon
+        } : null
+      };
+    }
+  };
 })(_rootEngine.LSHP);

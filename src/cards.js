@@ -103,7 +103,30 @@ _rootCards.LSHP = _rootCards.LSHP || {};
     throw new Error('Deck invariant broken: expected 48 cards, got ' + TOTAL_DECK_COUNT);
   }
 
+  let _fixedSeed = null;
+  let _prngState = 0;
+
+  function _nextRandom() {
+    if (_fixedSeed === null) return Math.random();
+    // Mulberry32 确定性洗牌算法（用于 OhMyGame game_use 固定种子回归测试）
+    let t = (_prngState += 0x6D2B79F5);
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+
+  function setDeckSeed(seed) {
+    if (seed === null || seed === undefined || Number.isNaN(Number(seed))) {
+      _fixedSeed = null;
+      _prngState = 0;
+    } else {
+      _fixedSeed = (Number(seed) >>> 0);
+      _prngState = _fixedSeed;
+    }
+  }
+
   function createShuffledDeck() {
+    if (_fixedSeed !== null) _prngState = _fixedSeed;
     const deck = [];
     let uid = 1;
     for (const def of CARD_DEFS) {
@@ -112,7 +135,7 @@ _rootCards.LSHP = _rootCards.LSHP || {};
       }
     }
     for (let i = deck.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
+      const j = Math.floor(_nextRandom() * (i + 1));
       [deck[i], deck[j]] = [deck[j], deck[i]];
     }
     return deck;
@@ -121,5 +144,6 @@ _rootCards.LSHP = _rootCards.LSHP || {};
   LSHP.CARD_DEFS = CARD_DEFS;
   LSHP.DEF_MAP = DEF_MAP;
   LSHP.TOTAL_DECK_COUNT = TOTAL_DECK_COUNT;
+  LSHP.setDeckSeed = setDeckSeed;
   LSHP.createShuffledDeck = createShuffledDeck;
 })(_rootCards.LSHP);

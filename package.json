@@ -4,7 +4,9 @@
   "private": true,
   "description": "梁山花牌局 · 陕西四十八张传统花花牌（全平台单机高精版）",
   "scripts": {
+    "dev": "node scripts/serve.js",
     "start": "node scripts/serve.js",
+    "build": "node scripts/build-platform.js --target=h5",
     "test": "node --test tests/*.test.js",
     "build:wechat": "node scripts/build-platform.js --target=wechat",
     "build:douyin": "node scripts/build-platform.js --target=douyin",

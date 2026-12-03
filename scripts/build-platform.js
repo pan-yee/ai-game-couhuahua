@@ -169,6 +169,11 @@ function buildWebPackage(target, outDir, zipName) {
 
   const zipPath = path.join(ROOT, 'release', zipName);
   zipDir(outDir, zipPath);
+  if (target === 'h5') {
+    const omgOut = path.join(ROOT, 'out');
+    fs.rmSync(omgOut, { recursive: true, force: true });
+    copyDirSync(outDir, omgOut);
+  }
   return { target, outDir, zipPath };
 }
 
